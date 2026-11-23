@@ -8,7 +8,7 @@
     },
     {
       "path": "payload/INTERACTION.md",
-      "sha256": "4dd63ab4e777a625ac7e20957a8eaebd4732fcb9d891e619a792b833ffa4f879"
+      "sha256": "c5e1c63123697a37012d61d2cd5b32e001a8e63202c2a132b5713107fda51b17"
     },
     {
       "path": "payload/WORKFLOW.md",
@@ -44,7 +44,7 @@
     },
     {
       "path": "payload/templates/AGENTS.md",
-      "sha256": "61573caa33062dc6ed590adb62e4af1ea0706cdbc85bba411b58174367391557"
+      "sha256": "79fc65ca9a2f355beb8b2c7c1b0a97e9d72fa0af0b72253beb8bda80c1117290"
     },
     {
       "path": "payload/templates/spec/acceptance.md",
@@ -284,11 +284,11 @@
     },
     {
       "path": "payload/agents/CONTRACT.md",
-      "sha256": "f8b4295eb4a5efbaf8e09a811a8962603cd133d12368db6a94017bf05fb28556"
+      "sha256": "8aa63cd84f3b1af216bbc2d736220b3a842317ce92f134627694970f1a0ef59a"
     },
     {
       "path": "payload/agents/README.md",
-      "sha256": "4910d635777186ad8bb0a2b73d7c0fecb69dc738616dae1c948725111be5486e"
+      "sha256": "e85ab71c87a65c23d8c1dc647d233ec8facb6aa8ef537c7a422a642a018bf86e"
     },
     {
       "path": "payload/agents/animation.md",
@@ -296,11 +296,11 @@
     },
     {
       "path": "payload/agents/atena.md",
-      "sha256": "a3a2445c2b7f20c6ab038f349ba8088c88c70a527ae082b9954ba6a31cdfc3d1"
+      "sha256": "3f5cadf835d790aa2aa8d800e176a265d4d0d3a19e0243097306120bc832e004"
     },
     {
       "path": "payload/agents/catalog.json",
-      "sha256": "11e3f8b33e104c0aebf6664893849486c4872b77868f8f9172606b014413109d"
+      "sha256": "ffbea9cec2c8a54dc4bb970b8f910b3ce30b22e4510e953f4669e907ec910f57"
     },
     {
       "path": "payload/agents/indiano.md",
@@ -336,11 +336,11 @@
     },
     {
       "path": "payload/COMMUNICATION.md",
-      "sha256": "dbac8ddf2e35dceab96d52b317413eaec114083f8d0139c43a9e108f4a6ec296"
+      "sha256": "eedc8d03f6b9c0c371468630bae3b89f99a8c0726f7d493a783f4c1639a4ac39"
     },
     {
       "path": "payload/ACTIVATION.md",
-      "sha256": "48c5ea2761cde219e53693cd468c8d6ff3ce630d0c3e598672de4caf8a1cafb1"
+      "sha256": "bcd9616b8a3c778a1ca526fe83cb9c090361773b92f4c3001c4285cd512b97bb"
     },
     {
       "path": "payload/phrases.json",
@@ -352,7 +352,7 @@
     },
     {
       "path": "payload/manifest.json",
-      "sha256": "0335021bdd7f0f8b976f065cf4f302fa74a0f679c077b4e1685efd41fa0dd618"
+      "sha256": "d51c03e6726b7f5b109471fd55776f24f99ec12303f62a0f7d9814d2ab4e7479"
     }
   ],
   "excludes": [

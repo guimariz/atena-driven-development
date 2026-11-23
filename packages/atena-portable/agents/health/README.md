@@ -2,10 +2,10 @@
 
 Ative no workspace inserindo no AGENTS.md local uma instrução explícita: “Ativar Dra. Bandeira e Dr. Drauzio e seguir o catálogo de saúde do snapshot instalado.” Na instrução, vincule este arquivo usando seu caminho no snapshot versionado. Para desativar, remova a instrução local. A simples presença deste catálogo no pacote não ativa os papéis.
 
-| Chamada | Procedimento |
-| --- | --- |
-| Dra. Bandeira | [Saúde mental e neurodesenvolvimento](bandeira.md) |
-| Dr. Drauzio | [Saúde física](drauzio.md) |
+| Chamada | Ícone | Procedimento |
+| --- | --- | --- |
+| Dra. Bandeira | 🧠 | [Saúde mental e neurodesenvolvimento](bandeira.md) |
+| Dr. Drauzio | 🩺 | [Saúde física](drauzio.md) |
 
 Com a extensão ativa, uma chamada pelo nome seleciona o procedimento correspondente. Para pedidos que cruzam áreas, a Atena integra somente os dados pertinentes em uma única síntese. Os nomes identificam assistentes de IA, sem representação de profissionais reais.
 

@@ -8,6 +8,12 @@ function copy(rel){const source=p.join(root,rel),dest=p.join(dst,rel);const s=fs
 const files=['UPDATING.md','ADD.md','INTERACTION.md','WORKFLOW.md','AUTONOMY.md','POLICIES.md','CONTRACT.md','GAMES.md','GAME-SPECIALISTS.md','templates/AGENTS.md','templates/spec','templates/state','templates/vault','templates/game','templates/automation/game','templates/canonical-record.md','templates/agent.md','templates/skill.md','schemas/plan-state.schema.json','tools/validate-add-state.cjs','tools/validate-game-specialists.cjs','assets/atena-mark-eyes-v2.png'];
 // Deterministic in-place build: refuse stale/foreign outputs rather than deleting a directory.
 for(const f of files)copy(f);
+// The legacy package has no native catalog. Keep its contract truthful and its links self-contained.
+const contract=fs.readFileSync(p.join(dst,'CONTRACT.md'),'utf8').replace(
+  /(## Agent activation\r?\n\r?\n)[^\r\n]+/,
+  '$1The legacy package provides workspace instructions. Native role procedures are available through a compatible, explicitly adopted distribution. See [activation](ACTIVATION.md) for this package’s scope.'
+);
+write(p.join(dst,'CONTRACT.md'),contract);
 const extra=JSON.parse(fs.readFileSync(p.join(base,'distribution.json'),'utf8'));
 // The distribution registry predates per-conversation cursors; reconcile only the copied payload.
 extra['ACTIVATION.md']=extra['ACTIVATION.md'].replace('.atena/state/plan.yaml before work','the state bound to this chat under .atena/state/conversations/<key>/plan.yaml before work; the legacy .atena/state/plan.yaml is not a global sequencing lock');

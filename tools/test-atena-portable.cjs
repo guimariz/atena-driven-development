@@ -19,10 +19,17 @@ test('eight native roles are installed, discoverable and read-only; recognition 
   const before=tree(fresh),library=run('agents',fresh,'--json');
   assert.equal(library.availability,'installed');assert.equal(library.runtimeInstalled,false);assert.equal(library.clientRecognition,'unverified');
   assert.deepEqual(library.agents.map(a=>a.id),['atena','indiano','odin','miyazaki','prometeus','stanley','zeus','tolkien']);
+  assert.deepEqual(library.agents.map(a=>a.icon),['🦉','🛠️','🔎','🎮','🎨','🖋️','🎲','📚']);
   for(const a of library.agents)assert(fs.existsSync(p.join(fresh,a.instructions)));
   assert.match(fs.readFileSync(p.join(fresh,'AGENTS.md'),'utf8'),/0\.5\.0\/agents\/README\.md/);
   assert.equal(run('status',fresh).nativeAgents.agents.length,8);assert.equal(run('doctor',fresh).nativeAgents.agents.length,8);
-  assert.match(cli.format(run('status',fresh)),/native roles: 8/);assert.deepEqual(tree(fresh),before);
+  assert.match(cli.format(run('status',fresh)),/^◈ 🦉 ATENA .*native roles: 8/);
+  assert.match(cli.format(run('status',fresh),['--ascii']),/^\[ATENA\] .*native roles: 8/);
+  const guidance=fs.readFileSync(p.join(fresh,methodology,'templates/AGENTS.md'),'utf8');
+  assert(guidance.includes('consult the relevant adopted native agent procedures while drafting'));
+  assert(guidance.includes('Discuss models and reasoning effort when the user asks'));
+  assert(!guidance.includes('recommend a model and reasoning effort at the start'));
+  assert.deepEqual(tree(fresh),before);
 });
 test('uninstalled and corrupt projects never claim native roles are ready',()=>{
   const empty=project('native empty');assert.equal(run('agents',empty).availability,'not-installed');assert.deepEqual(tree(empty),{});
