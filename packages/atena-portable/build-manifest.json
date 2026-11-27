@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "kind": "local-candidate",
   "sourceFiles": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "path": "payload/INTERACTION.md",
-      "sha256": "4dd63ab4e777a625ac7e20957a8eaebd4732fcb9d891e619a792b833ffa4f879"
+      "sha256": "839da5ae2e48dea57c8b78371912ff39e6b809ddfcb64dbce5074284529b582e"
     },
     {
       "path": "payload/WORKFLOW.md",
@@ -28,7 +28,7 @@
     },
     {
       "path": "payload/NATIVE-AGENTS.md",
-      "sha256": "2e0f9b8ef3c97cce23b2986160886323308a7a6dcb2334598fc4e400dd807604"
+      "sha256": "a14a060f09deeb5a5761676ffb0ec75d2bc4ae6fa4da5117bef9be78f7423061"
     },
     {
       "path": "payload/GAMES.md",
@@ -44,7 +44,7 @@
     },
     {
       "path": "payload/templates/AGENTS.md",
-      "sha256": "61573caa33062dc6ed590adb62e4af1ea0706cdbc85bba411b58174367391557"
+      "sha256": "dd3ac4bd4231b72f190bbb8eabc263de93404cfaf0a07c5910b51911ed3cf35b"
     },
     {
       "path": "payload/templates/spec/acceptance.md",
@@ -228,11 +228,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "38c613b6be683cc11a6afb69fc58c6112bac94d4a66584d0b162e1b91f13b487"
+      "sha256": "bcfbbc051a5ec2e33d190bca5685fa9696b590781ad3cda9bc07c969722a7555"
     },
     {
       "path": "README.md",
-      "sha256": "9f346b792091a1c0f59488cd1b0a045dbfdc239f4c5b0c219a77d953efbd660a"
+      "sha256": "48a24306c33b2fe676da4ea77c2aaf3f1895daa4c78499ff4d4aee5377e11b41"
     },
     {
       "path": "CLEANUP.md",
@@ -240,7 +240,7 @@
     },
     {
       "path": "PROCEDURAL.md",
-      "sha256": "60366abf16abb44c61dfa9e01e5c00c932a5672d3186e396da634a12825beed9"
+      "sha256": "d80f6d0219e251e4efbcc7cdb3dace941fb782a99387e2247012396312e5515a"
     },
     {
       "path": "bin/atena-add.cjs",
@@ -284,11 +284,11 @@
     },
     {
       "path": "payload/agents/CONTRACT.md",
-      "sha256": "f8b4295eb4a5efbaf8e09a811a8962603cd133d12368db6a94017bf05fb28556"
+      "sha256": "dcbaade81d77602d8d5a9a48dbf3863ad7969661aba8a10b1f00e5e8507ed4c6"
     },
     {
       "path": "payload/agents/README.md",
-      "sha256": "4910d635777186ad8bb0a2b73d7c0fecb69dc738616dae1c948725111be5486e"
+      "sha256": "ecf69aef446d0af30039878035276074aee24b0e94faafbebad133b25b51a289"
     },
     {
       "path": "payload/agents/animation.md",
@@ -296,11 +296,23 @@
     },
     {
       "path": "payload/agents/atena.md",
-      "sha256": "a3a2445c2b7f20c6ab038f349ba8088c88c70a527ae082b9954ba6a31cdfc3d1"
+      "sha256": "8ba93e57a452b06ace49dcadba9d598db6dbd612c2b1d71acee1d2d238aac9dc"
     },
     {
       "path": "payload/agents/catalog.json",
-      "sha256": "11e3f8b33e104c0aebf6664893849486c4872b77868f8f9172606b014413109d"
+      "sha256": "9c04ce2923ead63c9148cae9dc688ac4027d847e91c43dde13cda58d813db277"
+    },
+    {
+      "path": "payload/agents/health/README.md",
+      "sha256": "fbaa6e1cd99cad3f32d9e7ee1fc624388dd8c11d1f5b072ea8b93cd16ff2f085"
+    },
+    {
+      "path": "payload/agents/health/bandeira.md",
+      "sha256": "07d46f46b64748fd742c72acfceb239066a8eb865bbfb29b6b473bcf6fd8eb7c"
+    },
+    {
+      "path": "payload/agents/health/drauzio.md",
+      "sha256": "57ed3f5d7df2c25f66c6bc3467c9c43dd42fada8efd82ca877d1d3ed60490472"
     },
     {
       "path": "payload/agents/indiano.md",
@@ -336,11 +348,11 @@
     },
     {
       "path": "payload/COMMUNICATION.md",
-      "sha256": "dbac8ddf2e35dceab96d52b317413eaec114083f8d0139c43a9e108f4a6ec296"
+      "sha256": "2d044f6feb23af34d8a7ab40d5d2ea25afb5e1d4b58c907f4c3fca46d99a5ce5"
     },
     {
       "path": "payload/ACTIVATION.md",
-      "sha256": "48c5ea2761cde219e53693cd468c8d6ff3ce630d0c3e598672de4caf8a1cafb1"
+      "sha256": "bcd9616b8a3c778a1ca526fe83cb9c090361773b92f4c3001c4285cd512b97bb"
     },
     {
       "path": "payload/phrases.json",
@@ -352,7 +364,7 @@
     },
     {
       "path": "payload/manifest.json",
-      "sha256": "0335021bdd7f0f8b976f065cf4f302fa74a0f679c077b4e1685efd41fa0dd618"
+      "sha256": "c424e85d1eb8d01fa086792c58b0edd680553d0bfe8fec76acc628420c4cd022"
     }
   ],
   "excludes": [

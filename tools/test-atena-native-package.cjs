@@ -12,7 +12,7 @@ assert(entries.every(f=>f.startsWith('package/')&&!f.split('/').includes('..')&&
 assert(!entries.some(f=>/(^|\/)(knowledge|\.atena|\.env|node_modules|marizverso)(\/|$)/i.test(f)),'Private payload');
 cp.execFileSync(tar,['-xzf',archive,'-C',temp]);
 const pkg=p.join(temp,'package'),cli=require(p.join(pkg,'lib/cli.cjs')),source=cli.source(pkg),project=p.join(temp,'Project with spaces');
-assert.equal(source.meta.version,'0.5.0');assert.equal(source.meta.scripts,undefined);assert.equal(source.meta.dependencies,undefined);
+assert.equal(source.meta.version,require(p.join(root,'packages/atena-portable/package.json')).version);assert.equal(source.meta.scripts,undefined);assert.equal(source.meta.dependencies,undefined);
 fs.mkdirSync(project);fs.writeFileSync(p.join(project,'AGENTS.md'),'# Synthetic project rule\nPreserve this instruction.\n');
 assert.equal(cli.main(['install',project]).action,'preview');assert.equal(fs.readdirSync(project).length,1);
 assert.equal(cli.main(['install',project,'--apply']).action,'installed');

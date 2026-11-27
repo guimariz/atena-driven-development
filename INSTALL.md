@@ -1,6 +1,6 @@
 # Instalação local do ADD — distribuição 0.2.0 (DRAFT)
 
-> Para a nova candidata com oito agentes nativos por padrão, consulte [Atena 0.5.0](NATIVE-AGENTS.md). Esta página preserva o procedimento histórico 0.2.0; não reconstruir o payload antigo com fontes novas.
+> Para a nova candidata com oito agentes nativos por padrão, consulte [Atena 0.6.0](NATIVE-AGENTS.md). Esta página preserva o procedimento histórico 0.2.0; não reconstruir o payload antigo com fontes novas.
 
 > Evolução local aprovada: consulte [Atena portátil 0.3.0](PORTABLE.md) para as novas fontes, comandos e limites. Os procedimentos 0.2.0 abaixo são históricos preservados; não execute o gerador antigo na raiz para reconstruir essa versão com fontes novas.
 

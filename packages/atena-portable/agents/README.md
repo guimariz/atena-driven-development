@@ -2,6 +2,8 @@
 
 Esta biblioteca integra a distribuição 0.5.0. Os oito papéis estão no [catálogo](catalog.json), com brief e procedimento em cada arquivo. Seu conteúdo é DRAFT r1 com implementação autorizada no PLAN-022 r1; isso não promove regras do projeto a CANON. Origem: responsabilidades do catálogo Marizverso r4, separadas de qualquer conhecimento pessoal. O perfil pessoal permanece opcional; não é necessário adotá-lo para usar estes papéis.
 
+O catálogo é a fonte dos ícones Unicode dos oito papéis. Usar ícone e nome no cabeçalho de trabalho; manter o nome como alternativa textual. O pedido efetivo de elaborar um plano com recomendações consulta aqui os papéis pertinentes antes de apresentar o plano. Uma extensão opcional adotada mantém os próprios nomes e ícones no seu catálogo.
+
 Leia o [contrato](CONTRACT.md), identifique a necessidade e abra somente as instruções pertinentes:
 
 | Necessidade | Papel e procedimento |

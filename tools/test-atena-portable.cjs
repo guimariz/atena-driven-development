@@ -13,16 +13,24 @@ function tree(dir){return Object.fromEntries(walk(dir).map(rel=>[rel,sha(fs.read
 function walk(dir,base=dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const f=p.join(dir,e.name);return e.isDirectory()?walk(f,base):[p.relative(base,f)]}).sort();}
 function run(command,dir,...args){return cli.main([command,dir,...args]);}
 const fresh=project('clean with spaces');
+test('visual priority labels and accessible fallback',()=>{const guidance=fs.readFileSync(p.join(built,'payload/COMMUNICATION.md'),'utf8');for(const label of ['BLOQUEIO','PENDÊNCIA','DECISÃO NECESSÁRIA','VERIFICADO','RECOMENDAÇÃO','[PROXIMO PASSO]'])assert(guidance.includes(label),label);assert(guidance.includes('never the only signal'));});
 test('preview/read diagnostics never write; latest unknown; source integrity',()=>{const before=tree(fresh);assert.equal(run('install',fresh).action,'preview');assert.equal(run('status',fresh).latestVersion,'unknown');assert.equal(run('doctor',fresh).checks.payload,'verified');assert.deepEqual(tree(fresh),before);});
 test('install and repeated commands preserve exact bytes',()=>{assert.equal(run('install',fresh,'--apply').action,'installed');for(const d of ['.atena/vault/canon','.atena/specs','.atena/state/conversations'])assert(fs.statSync(p.join(fresh,d)).isDirectory());const before=tree(fresh);for(const cmd of ['install','update','repair'])assert.equal(run(cmd,fresh,'--apply').action,'unchanged');assert.deepEqual(tree(fresh),before);assert.equal(run('status',fresh).integrity,'verified');});
 test('eight native roles are installed, discoverable and read-only; recognition remains unverified',()=>{
   const before=tree(fresh),library=run('agents',fresh,'--json');
   assert.equal(library.availability,'installed');assert.equal(library.runtimeInstalled,false);assert.equal(library.clientRecognition,'unverified');
   assert.deepEqual(library.agents.map(a=>a.id),['atena','indiano','odin','miyazaki','prometeus','stanley','zeus','tolkien']);
+  assert.deepEqual(library.agents.map(a=>a.icon),['🦉','🛠️','🔎','🎮','🎨','🖋️','🎲','📚']);
   for(const a of library.agents)assert(fs.existsSync(p.join(fresh,a.instructions)));
   assert.match(fs.readFileSync(p.join(fresh,'AGENTS.md'),'utf8'),/0\.5\.0\/agents\/README\.md/);
   assert.equal(run('status',fresh).nativeAgents.agents.length,8);assert.equal(run('doctor',fresh).nativeAgents.agents.length,8);
-  assert.match(cli.format(run('status',fresh)),/native roles: 8/);assert.deepEqual(tree(fresh),before);
+  assert.match(cli.format(run('status',fresh)),/^◈ 🦉 ATENA .*native roles: 8/);
+  assert.match(cli.format(run('status',fresh),['--ascii']),/^\[ATENA\] .*native roles: 8/);
+  const guidance=fs.readFileSync(p.join(fresh,methodology,'templates/AGENTS.md'),'utf8');
+  assert(guidance.includes('consult the relevant adopted native agent procedures while drafting'));
+  assert(guidance.includes('Discuss models and reasoning effort when the user asks'));
+  assert(!guidance.includes('recommend a model and reasoning effort at the start'));
+  assert.deepEqual(tree(fresh),before);
 });
 test('uninstalled and corrupt projects never claim native roles are ready',()=>{
   const empty=project('native empty');assert.equal(run('agents',empty).availability,'not-installed');assert.deepEqual(tree(empty),{});

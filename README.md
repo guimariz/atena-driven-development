@@ -1,6 +1,8 @@
-# Atena Driven Development — portable CLI 0.5.0
+# Atena Driven Development — portable CLI 0.6.0
 
-> Nova candidata local: [Atena 0.5.0 com oito agentes nativos](NATIVE-AGENTS.md). A biblioteca padrão inclui Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus e Tolkien; projetos existentes precisam de atualização explícita. Não transporta conhecimento pessoal nem instala runtimes independentes.
+> Nova candidata local: [Atena 0.6.0 com oito agentes nativos](NATIVE-AGENTS.md). A biblioteca padrão inclui Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus e Tolkien; projetos existentes precisam de atualização explícita. Não transporta conhecimento pessoal nem instala runtimes independentes.
+
+**0.6.0:** hierarquia visual das respostas, destaque de decisões e ações essenciais, identificação de especialistas e consulta contextual de papéis nativos. O contrato de workspace continua em 0.2; a atualização de projetos existentes é explícita.
 
 ADD is an open, local-first method for structuring projects and durable project memory with AI under human direction. Its default autonomy profile is **Autopilot Guarded**.
 
