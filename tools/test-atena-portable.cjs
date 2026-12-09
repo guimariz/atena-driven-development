@@ -22,7 +22,7 @@ test('eight native roles are installed, discoverable and read-only; recognition 
   assert.deepEqual(library.agents.map(a=>a.id),['atena','indiano','odin','miyazaki','prometeus','stanley','zeus','tolkien']);
   assert.deepEqual(library.agents.map(a=>a.icon),['🦉','🛠️','🔎','🎮','🎨','🖋️','🎲','📚']);
   for(const a of library.agents)assert(fs.existsSync(p.join(fresh,a.instructions)));
-  assert.match(fs.readFileSync(p.join(fresh,'AGENTS.md'),'utf8'),/0\.5\.0\/agents\/README\.md/);
+  assert(fs.readFileSync(p.join(fresh,'AGENTS.md'),'utf8').includes(methodology+'/agents/README.md'));
   assert.equal(run('status',fresh).nativeAgents.agents.length,8);assert.equal(run('doctor',fresh).nativeAgents.agents.length,8);
   assert.match(cli.format(run('status',fresh)),/^◈ 🦉 ATENA .*native roles: 8/);
   assert.match(cli.format(run('status',fresh),['--ascii']),/^\[ATENA\] .*native roles: 8/);
