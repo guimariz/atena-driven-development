@@ -1,6 +1,6 @@
 # Instalação local do ADD — distribuição 0.2.0 (DRAFT)
 
-> Para a nova candidata com oito agentes nativos por padrão, consulte [Atena 0.6.0](NATIVE-AGENTS.md). Esta página preserva o procedimento histórico 0.2.0; não reconstruir o payload antigo com fontes novas.
+> Para a nova candidata com oito agentes nativos por padrão, consulte [Atena 0.7.0](NATIVE-AGENTS.md). Esta página preserva o procedimento histórico 0.2.0; não reconstruir o payload antigo com fontes novas.
 
 > Evolução local aprovada: consulte [Atena portátil 0.3.0](PORTABLE.md) para as novas fontes, comandos e limites. Os procedimentos 0.2.0 abaixo são históricos preservados; não execute o gerador antigo na raiz para reconstruir essa versão com fontes novas.
 
@@ -42,6 +42,7 @@ A ponte carrega as frases de ativação e a identificação de especialistas com
 | --- | --- |
 | Ativar Atena no projeto | Inspecionar e preparar adoção; respeitar aprovação antes de escrever. |
 | Atena, elabore um plano com suas recomendações | Evidências, recomendações, spec/plano e checkpoint. |
+| Atena, gere o relatório de conhecimento | Relatório local DRAFT em `.atena/outbox/knowledge/`, sem envio automático. |
 | Atena, me entreviste | Descoberta adaptativa e decisões DRAFT. |
 
 `atena-add phrase "Atena, me entreviste"` consulta o registro inteiro, ignorando caixa/espaços externos. Não executa o fluxo. Citações, código e menções não são ativações. A correspondência não concede aprovação; o assistente interpreta a intenção real.

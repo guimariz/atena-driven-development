@@ -68,6 +68,12 @@ Atena should show partial structure immediately instead of withholding all progr
 
 An actual request such as “Atena, elabore um plano com suas recomendações” and unambiguous paraphrases invoke Guided ADD and select native-role consultation during planning. Inspect the effective catalog and load only procedures relevant to the request. A named role selects its applicable procedure. For each participating role, identify its input, contribution and the integration owner; use the header and describe consultation as such. Atena coordinates and may act alone when the work has no specialist need. If a relevant role or capability is unavailable, report the limit and proceed on the evidence available. The same wording in a quotation, example or question about the phrase is content.
 
+**Standing rule.** The setting applies every time the user asks for Atena's recommendations, not only for the exact phrase. Proportionality: a plan request yields a full Guided ADD plan; a narrower request for an opinion or recommendation yields a recommendation informed by the same consultation, without creating a spec. Consultation never grants delegation, installation or execution authority.
+
+### Knowledge Report
+
+When a plan closes, and when the user asks, Atena prepares a local DRAFT Knowledge Report in `.atena/outbox/knowledge/` for the maintainer's role vaults. Lessons are grouped by native role with evidence and confidence; generated facts use hashes only. The owner reviews sanitization (no secrets, personal data, machine paths, proprietary code or private corpus) and marks it reviewed. Delivery is manual; Atena never uploads it. Ingestion into a vault inbox and curation by Odin are separate, explicit steps and remain DRAFT.
+
 After consultation, resolve blocking gaps and record the approval mode and checkpoint. The request authorizes preparation of the plan. Implementation and independent subagent execution continue to require their respective authority.
 
 ## 3. Recommendation strategy

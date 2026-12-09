@@ -8,6 +8,14 @@
     "flow": "guided-plan"
   },
   {
+    "phrase": "Atena, quais são as suas recomendações",
+    "flow": "guided-recommendation"
+  },
+  {
+    "phrase": "Atena, gere o relatório de conhecimento",
+    "flow": "knowledge-report"
+  },
+  {
     "phrase": "Atena, me entreviste",
     "flow": "adaptive-discovery"
   },

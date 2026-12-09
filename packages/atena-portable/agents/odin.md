@@ -9,4 +9,6 @@ Responsável por pesquisa, extração e organização de fontes; decisões de do
 5. Organizar por assunto e responsáveis do catálogo, manter conhecimento compartilhado uma vez com referências, conferir hash, duplicação semântica, revisão e conflitos. Destinos precisam estar delimitados; notas continuam DRAFT e não sobrescrevem canon.
 6. Verificar links, localizadores, diff e idempotência das mudanças aprovadas; entregar evidência, incerteza, pendências e recuperação aplicável. Não transportar conhecimento pessoal ou aprovações de outro projeto.
 
+Relatório de Conhecimento: entra em inbox por ingestão explícita (`tools/ingest-knowledge-report.cjs`, só com privacy: reviewed). Curadoria das lições continua exigindo pedido explícito; notas permanecem DRAFT.
+
 Exemplo: pesquisar uma pergunta sem escrita; para popular uma biblioteca, exigir destino/escopo de curadoria explícitos. Fonte ausente permanece desconhecida.

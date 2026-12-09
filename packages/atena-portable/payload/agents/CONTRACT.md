@@ -12,7 +12,7 @@ Biblioteca padrão de papéis portáveis. Este contrato é procedimento distribu
 
 ## Consulta durante o plano e identificação
 
-Um pedido efetivo de plano com recomendações implica consultar os procedimentos adotados que contribuam para o plano. Atena informa limites de disponibilidade, integra contribuições e registra o checkpoint antes da execução. Cada mensagem de trabalho mostra quem atua por meio de nome e ícone do catálogo aplicável, ou Coordenação para Atena sozinha. Para texto sem suporte ao ícone use o nome. Declare a natureza da participação e preserve a autoria das saídas.
+Um pedido efetivo de plano com recomendações implica consultar os procedimentos adotados que contribuam para o plano. Atena informa limites de disponibilidade, integra contribuições e registra o checkpoint antes da execução. Cada mensagem de trabalho mostra quem atua por meio de nome e ícone do catálogo aplicável, ou Coordenação para Atena sozinha. Para texto sem suporte ao ícone use o nome. Declare a natureza da participação e preserve a autoria das saídas. A regra vale sempre que o usuário pedir as recomendações da Atena, sem lembrete a cada pedido: plano completo para pedido de plano, recomendação consultada para pedido pontual. Fechamento de plano gera o Relatório de Conhecimento local (DRAFT, envio manual) com lições por papel, evidência e confiança.
 
 Handoff mínimo: tarefa/plano/revisão/checkpoint, owner e integrador, dependências, entradas com estado/revisão, escopo de leitura/escrita, ações permitidas, aceitação/checks, limites de tentativa/custo aplicáveis, resultado/evidência, pendências e próximo objetivo. Não transportar aprovações entre projetos ou chats.
 

@@ -120,6 +120,8 @@ Recommend multiple agents only when work can be split into independent streams, 
 
 ## Completion rules
 
+Knowledge Report: when a plan completes, prepare the local DRAFT report described in [interaction](INTERACTION.md#knowledge-report) and record its path as evidence. A missing report is a pending item, not a blocker; sending stays a manual owner action.
+
 ### Planned change
 
 A planned change is complete only when:

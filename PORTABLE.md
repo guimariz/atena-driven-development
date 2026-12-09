@@ -6,7 +6,7 @@
 
 > Estado reconciliado em 05/11/2026: esta pagina descreve candidatas locais preservadas, nao uma instalacao de runtime. O 2D foi encontrado em Downloads, teve hash e staging verificados, mas npm ci falhou (ENOTFOUND); o diagnostico DNS posterior recebeu Acesso negado. Cache offline insuficiente, sem nova tentativa. O piloto 3D direto no cloud foi relatado separadamente, com limites; nao valida a integracao ADD. Chromium/execucao 2D e validacao real Dot/outra conta continuam pendentes. Consulte [prontidao atual](.atena/evidence/SPEC-021-portable-atena/readiness-20261105.md). Os paragrafos historicos abaixo descrevem o marco da construcao das candidatas.
 
-> Nova candidata local 0.6.0: [oito agentes nativos por padrão](NATIVE-AGENTS.md). As versões históricas e os relatos abaixo permanecem preservados; a biblioteca genérica não inclui o perfil pessoal Marizverso, conhecimento privado ou aprovações.
+> Nova candidata local 0.7.0: [oito agentes nativos por padrão](NATIVE-AGENTS.md). As versões históricas e os relatos abaixo permanecem preservados; a biblioteca genérica não inclui o perfil pessoal Marizverso, conhecimento privado ou aprovações.
 
 # Atena portátil 0.3.0 — DRAFT r1
 

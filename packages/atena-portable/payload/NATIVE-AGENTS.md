@@ -1,11 +1,11 @@
-# Agentes nativos — Atena 0.6.0
+# Agentes nativos — Atena 0.7.0
 
-A candidata local 0.6.0 inclui **Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus e Tolkien** por padrão. [Catálogo e procedimentos DRAFT r1](agents/README.md), implementação autorizada no PLAN-022 r1. Não é necessário adotar o perfil pessoal Marizverso ou copiar conhecimento do mantenedor.
+A candidata local 0.7.0 inclui **Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus e Tolkien** por padrão. [Catálogo e procedimentos DRAFT r1](agents/README.md), implementação autorizada no PLAN-022 r1. Não é necessário adotar o perfil pessoal Marizverso ou copiar conhecimento do mantenedor.
 
 Para preparar o pacote em um destino novo:
 
 ```powershell
-node tools/build-atena-portable.cjs release-staging/add-0.6.0-r1/package
+node tools/build-atena-portable.cjs release-staging/add-0.7.0-r1/package
 ```
 
 Os comandos abaixo mostram prévia. Usar `--apply` somente para a adoção/atualização aprovada do projeto escolhido:
