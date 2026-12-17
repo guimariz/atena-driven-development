@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "local-candidate",
   "sourceFiles": [
     {
@@ -28,11 +28,11 @@
     },
     {
       "path": "payload/NATIVE-AGENTS.md",
-      "sha256": "e202b0823fec3a99f655fd20d81004ce7ba24b918b7f2f19d6a7fa307bf37864"
+      "sha256": "be4ec5a27379dbbc8f99fcf2d608882ddcfaebfb97cdd1857e6c3f122a3edaa1"
     },
     {
       "path": "payload/RETRIEVAL.md",
-      "sha256": "9e871e72100a0144b44df5cacbbac6c7cfcabe064f3f2a8f8486b19bebaf4669"
+      "sha256": "68769e6b81ae12f903feec8ecc915845a046f6560f07c69dc37d9989335dca09"
     },
     {
       "path": "payload/GAMES.md",
@@ -232,11 +232,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "408b83b0be5ea34a0a9e9a9ba3ab4a42face2a0ebeee72fc7f89775514275801"
+      "sha256": "ae17ae419dd4e09dd88a9e79ac054887ca4d5f03e15c0fbbb15a73e3021eb2a1"
     },
     {
       "path": "README.md",
-      "sha256": "227960756b606159545cbb1165c13b93133a7f035524319c0eab292e03ba71dd"
+      "sha256": "fa5554361a6fd3092f0c27405022bca737bcd96b2e2c768ba054cc850d7c73f0"
     },
     {
       "path": "CLEANUP.md",
@@ -244,7 +244,7 @@
     },
     {
       "path": "PROCEDURAL.md",
-      "sha256": "ca2e1491361cfa0ad64849cc331d2cf828f5aa7d9e377f6f14eccbaf1bd6f7c5"
+      "sha256": "669ab8a7f6e4b66dcd6023e39ec24f6b9f51fa4154d0ebc1d3e635e5d44e1974"
     },
     {
       "path": "bin/atena-add.cjs",
@@ -272,7 +272,7 @@
     },
     {
       "path": "lib/retrieval.cjs",
-      "sha256": "5ba2fdbbeb307d2af0848c6070d1ed3be384a1b0c3aa7349b16d2af8cd1897ef"
+      "sha256": "0c42bfd3ca55483f6671c26294bf45f72fad8429271407dd12a51e11508fb12f"
     },
     {
       "path": "payload/identity/manifest.json",
@@ -308,7 +308,7 @@
     },
     {
       "path": "payload/agents/atena.md",
-      "sha256": "b6056abae1d1de85b436171381213f9cff29f037a0d846d05998b64f0eacd90b"
+      "sha256": "445beecb50dc2a3fc3078d418f4f322210c6ce04a501761a1948a4ffd69c6b3c"
     },
     {
       "path": "payload/agents/catalog.json",
@@ -328,7 +328,7 @@
     },
     {
       "path": "payload/agents/indiano.md",
-      "sha256": "b9193b892ecd042d66df6792760b9b8090ad179b88db962e872e87ec46af8a52"
+      "sha256": "1ae3d11968c3c8bf6064fd11ef4bf03ec6d81f3e1fd82fa59aacf562de52abd5"
     },
     {
       "path": "payload/agents/miyazaki.md",
@@ -376,7 +376,7 @@
     },
     {
       "path": "payload/manifest.json",
-      "sha256": "13904a8cccc923e2e114e0d186fa7570af7653085dfb716b5ca4438926c7ee95"
+      "sha256": "89159016136915608da2427f4b9e0de39c258480bebf17c1c3eef9f6333a9f42"
     }
   ],
   "excludes": [

@@ -7,6 +7,7 @@ function test(name,fn){fn();checks.push(name);}
 function project(name){const d=p.join(temp,name);fs.mkdirSync(d);return d;}
 function write(d,f,s){const out=p.join(d,f);fs.mkdirSync(p.dirname(out),{recursive:true});fs.writeFileSync(out,s);}
 function tree(d){const result={};function walk(at){for(const e of fs.readdirSync(at,{withFileTypes:true})){const f=p.join(at,e.name);if(e.isDirectory())walk(f);else result[p.relative(d,f)]=fs.readFileSync(f).toString('base64');}}walk(d);return result;}
+const payloadBefore=tree(p.join(base,'payload'));
 test('visual priority labels and accessible fallback',()=>{const guidance=fs.readFileSync(p.join(base,'payload/COMMUNICATION.md'),'utf8');for(const label of ['BLOQUEIO','PENDÊNCIA','DECISÃO NECESSÁRIA','VERIFICADO','RECOMENDAÇÃO','[PROXIMO PASSO]'])assert(guidance.includes(label),label);assert(guidance.includes('never the only signal'));});
 test('payload integrity and generic source exclusions',()=>{const m=cli.checkedPayload();assert(Object.keys(m.files).length>40);assert(!Object.keys(m.files).some(x=>x.startsWith('.atena/')||x.startsWith('knowledge/')||x.includes('marizverso')));});
 const fresh=project('new project');
@@ -32,7 +33,16 @@ test('communication header and provenance contract',()=>{const s=fs.readFileSync
 test('all distributed markdown local links resolve',()=>{const payload=p.join(base,'payload');for(const file of Object.keys(cli.checkedPayload().files).filter(x=>x.endsWith('.md'))){const full=p.join(payload,file);for(const m of fs.readFileSync(full,'utf8').matchAll(/\]\(([^)\n]+)\)/g)){if(/^(https?:|#)/.test(m[1]))continue;assert(fs.existsSync(p.resolve(p.dirname(full),m[1].split('#')[0])),file+': '+m[1]);}}});
 test('CLI unknown args refuse writes and phrase grants no authority',()=>{assert.throws(()=>cli.main(['adopt',fresh]));assert.throws(()=>cli.main(['preview',fresh,'--apply']));assert.throws(()=>cli.main(['unknown']));assert.equal(cli.main(['phrase','Atena, me entreviste']).grantsAuthorization,false);});
 test('explicit version upgrade preserves prior snapshot and recoverable bridge',()=>{const d=project('upgrade');cli.adopt(d,true);const oldAgents=fs.readFileSync(p.join(d,'AGENTS.md'));const next=p.join(temp,'next-package');fs.cpSync(base,next,{recursive:true});const pkg=JSON.parse(fs.readFileSync(p.join(next,'package.json'),'utf8'));pkg.version=nextVersion;write(next,'package.json',JSON.stringify(pkg));const manifest=JSON.parse(fs.readFileSync(p.join(next,'payload/manifest.json'),'utf8'));manifest.version=nextVersion;write(next,'payload/manifest.json',JSON.stringify(manifest));const nc=require(p.join(next,'lib/cli.cjs'));const before=tree(d);assert.equal(nc.adopt(d).action,'preview');assert.deepEqual(tree(d),before);assert.equal(nc.adopt(d,true).action,'adopted');const r=JSON.parse(fs.readFileSync(p.join(d,'.atena/installation.json'),'utf8'));assert.equal(r.previousVersion,version);const b=JSON.parse(fs.readFileSync(p.join(d,r.backup),'utf8'));assert(Buffer.from(b.agents,'base64').equals(oldAgents));assert(fs.existsSync(p.join(d,'.atena/methodology',version,'manifest.json')));assert.equal(nc.adopt(d,true).action,'unchanged');});
-test('builder refuses unexpected payload content',()=>{const f=p.join(base,'payload/unexpected-private.txt');fs.writeFileSync(f,'synthetic private fixture');try{const r=cp.spawnSync(process.execPath,[p.join(root,'tools/build-atena-package.cjs')],{encoding:'utf8'});assert.notEqual(r.status,0);assert(r.stderr.includes('Unexpected build output'));}finally{fs.unlinkSync(f);}});
+// The builder writes into <root>/packages/atena-add/payload, so it only ever runs against a throwaway copy of the repository.
+test('builder refuses unexpected payload content',()=>{
+ const copy=project('builder-root');
+ for(const e of fs.readdirSync(root,{withFileTypes:true}))if(e.isFile()&&e.name.endsWith('.md'))fs.copyFileSync(p.join(root,e.name),p.join(copy,e.name));
+ for(const d of ['templates','schemas','tools','assets','packages/atena-add'])fs.cpSync(p.join(root,d),p.join(copy,d),{recursive:true});
+ write(copy,'packages/atena-add/payload/unexpected-private.txt','synthetic private fixture');
+ const r=cp.spawnSync(process.execPath,[p.join(copy,'tools/build-atena-package.cjs')],{encoding:'utf8'});
+ assert.notEqual(r.status,0);assert(r.stderr.includes('Unexpected build output'),r.stderr);
+});
+test('suite leaves the real payload byte for byte unchanged',()=>{assert.deepEqual(tree(p.join(base,'payload')),payloadBefore);});
 const output={status:'pass',checks,temp,limits:[...limitations,'Deterministic fixtures only; model compliance and human acceptance untested','No real external project adoption or publication']};
 if(process.argv.includes('--report'))fs.writeFileSync(p.join(root,'.atena/evidence/SPEC-011-installable-add/package-tests.json'),JSON.stringify(output,null,2)+'\n');
 console.log(JSON.stringify(output,null,2));

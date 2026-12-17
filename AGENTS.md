@@ -93,6 +93,7 @@ For the active plan of this same chat, classify every new request before executi
 ## Local tools and methodology references
 
 - Local Godot: D:\Godot\godot.exe when validating an actual Godot project.
+- Armadilhas conhecidas desta máquina (conferidas em outubro e dezembro de 2026): o Python bundled pode não ter `yaml`, usar o Python instalado para o quick_validate; para extrair o tgz do pacote, usar o `tar` do Windows, porque o do Git Bash falha com caminhos `D:`.
 - This repository maintains ADD itself. Read applicable GAMES.md and GAME-SPECIALISTS.md for game routing, INTERACTION.md for reporting, WORKFLOW.md for state and POLICIES.md for maturity.
 - Skill source packages live in templates/automation/game/skills; agent briefs in templates/automation/game/agents. They are portable sources, not globally installed agents. Recommend/adopt only when needed. Do not activate every specialist for ordinary tasks.
 - Preserve SPEC-002 as an unapproved, separate draft unless explicitly authorized.

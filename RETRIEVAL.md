@@ -56,4 +56,9 @@ Split at headings `#`–`###`; keep the heading path. Frontmatter is metadata, n
 - `atena-add index [project] [--apply]` — preview by default; `--apply` writes the index and manifest.
 - `atena-add search [project] "<query>" [--state <s>] [--type <t>] [--role <id>] [--top N] [--json]`.
 
+Since 1.0.1, search output has two additive fields; `results` and its ranking are unchanged:
+
+- `canon` — up to three matching `CANON` chunks from files that did not make the top results. Empty when `--state`, `--type` or `--role` is given.
+- `hint` — `null`, or a suggestion to retry in another language when no top result contains at least 70% of the query terms.
+
 Levels 2 (semantic embeddings) and 3 (post-retrieval compression) are not part of this contract and keep their own dependency and remote-context gates.

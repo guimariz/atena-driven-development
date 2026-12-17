@@ -1,6 +1,6 @@
 {
   "name": "atena-add",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Portable local-first ADD CLI; explicit project adoption without client installation",
   "bin": { "atena-add": "bin/atena-add.cjs" },

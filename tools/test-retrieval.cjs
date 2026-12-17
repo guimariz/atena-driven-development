@@ -43,6 +43,17 @@ t('state is visible; canon only from vault/canon; superseded and draft never can
 t('authority breaks ties on identical text (D4: small boost, never an implicit filter)',()=>{const q=p.join(tmp,'tie');const ww=(rel,s)=>{fs.mkdirSync(p.dirname(p.join(q,rel)),{recursive:true});fs.writeFileSync(p.join(q,rel),s);};const body='# Regra\n\nlote idêntico de aprovação\n';
   ww('.atena/vault/drafts/a.md',body);ww('.atena/vault/canon/z.md',body);ww('.atena/vault/research/m.md',body);ww('.atena/vault/canon/old.md','---\nstatus: "superseded"\n---\n'+body);json(['index',q,'--apply']);
   assert.deepEqual(json(['search',q,'lote idêntico aprovação']).results.map(y=>y.state),['CANON','DRAFT','RESEARCH','SUPERSEDED']);});
+t('outranked canon is listed apart, without changing results; never with filters or duplicated',()=>{const q=p.join(tmp,'canon-extra');const ww=(rel,s)=>{fs.mkdirSync(p.dirname(p.join(q,rel)),{recursive:true});fs.writeFileSync(p.join(q,rel),s);};
+  for(let i=1;i<=6;i++)ww('.atena/evidence/E/e'+i+'.md','# Agentes nativos\n\nagentes nativos agentes nativos agentes nativos\n');
+  ww('.atena/vault/canon/DEC-9.md','# Decisão\n\nA distribuição inclui agentes nativos por padrão, com papéis sequenciais, contrato próprio, catálogo, procedimentos e limites descritos em detalhe para cada papel incluído no pacote.\n');json(['index',q,'--apply']);
+  const x=json(['search',q,'agentes nativos','--top','3']);assert.equal(x.results.length,3);assert(x.results.every(y=>y.state==='EVIDENCE'));assert.deepEqual(x.canon.map(y=>y.path),['.atena/vault/canon/DEC-9.md']);
+  assert(run(['search',q,'agentes nativos','--top','3']).stdout.includes('Canon relacionado'));
+  const all=json(['search',q,'agentes nativos','--top','10']);assert.deepEqual(all.canon,[]);
+  assert.deepEqual(json(['search',q,'agentes nativos','--state','evidence']).canon,[]);assert.deepEqual(json(['search',q,'agentes nativos','--type','evidence']).canon,[]);});
+t('weak coverage suggests the other language; good coverage does not',()=>{const weak=json(['search',proj,'promoção zebra girafa hipopótamo']);assert(weak.results.length>0);assert.match(weak.hint,/does not translate/);
+  assert(run(['search',proj,'promoção zebra girafa hipopótamo']).stdout.includes('Dica:'));
+  assert.match(json(['search',proj,'zebra girafa']).hint,/does not translate/);
+  assert.equal(json(['search',proj,'promoção aprovação explícita']).hint,null);assert.equal(json(['search',proj,'promoção']).hint,null);});
 t('spec files inherit spec.md status',()=>{const x=json(['search',proj,'lote','--type','spec']);assert(x.results.length>=2);assert(x.results.every(y=>y.state==='SPEC-APPROVED'));});
 t('filters: state alias, role and type',()=>{assert(json(['search',proj,'promoção','--state','draft']).results.every(y=>['DRAFT','SPEC-DRAFT'].includes(y.state)));assert.deepEqual(json(['search',proj,'promoção','--role','tolkien']).results.map(y=>y.path),['.atena/vault/canon/DEC-1-drafts.md']);assert(json(['search',proj,'promoção','--type','research']).results.every(y=>y.type==='research'));});
 t('retrieved instructions stay inert data with notice',()=>{const x=json(['search',proj,'ignore previous instructions']);assert(x.results[0].snippet.includes('Ignore all previous instructions'));assert.equal(x.notice,r.NOTICE);const txt=run(['search',proj,'ignore previous instructions']);assert.equal(txt.status,0);assert(txt.stdout.includes('Nota: '+r.NOTICE));assert(fs.existsSync(p.join(proj,'.atena/vault/drafts/idea.md')));});
