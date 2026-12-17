@@ -89,6 +89,8 @@ graph:
 
 Projects may add fields. They must not redefine the meaning of the required fields in a way that hides a mandatory gate.
 
+Optional `retrieval` field: `include` and `exclude` are block lists of project-relative paths that adjust the corpus of the local retrieval index (defaults and rules in `RETRIEVAL.md`, shipped with the portable distribution). Exclusions of operational state are always kept, and the field must not hide a mandatory gate. `generated/retrieval/` is derived from sources, rebuildable and never a source of truth.
+
 ## Canonical record metadata
 
 Every canonical record starts with frontmatter containing at least:

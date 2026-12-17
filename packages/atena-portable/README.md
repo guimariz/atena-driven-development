@@ -1,4 +1,4 @@
-# Atena ADD portable 0.7.0 — local candidate
+# Atena ADD portable 1.0.0 — local candidate
 
 Requires Node >=20. No runtime dependencies, install hooks, network access or global setup. The CLI adopts files in an existing project; it does not install an AI client, agent runtime, Node, npm or optional tools.
 
@@ -15,9 +15,12 @@ node <output>/bin/atena-add.cjs status <test-project> --json
 node <output>/bin/atena-add.cjs agents <test-project> --json
 node <output>/bin/atena-add.cjs doctor <test-project> --adapter dot-cloud --json
 node <output>/bin/atena-add.cjs recover <test-project>
+node <output>/bin/atena-add.cjs index <test-project>
+node <output>/bin/atena-add.cjs index <test-project> --apply
+node <output>/bin/atena-add.cjs search <test-project> "<question>" --top 5
 ```
 
-Install/update/repair/recover are previews unless `--apply` is explicit. `preview` and `adopt --apply` remain compatibility aliases for installation; update existing installations with `update`. `--ascii` provides a text header. `--source` accepts a local **package directory**, not an archive, URL or command. It verifies all manifest files. Integrity hashes detect changed bytes; choosing a trusted source remains the operator's responsibility.
+Install/update/repair/recover/index are previews unless `--apply` is explicit. `index` and `search` are local: they read only the project, add no dependency and use no network. The index lives under `.atena/generated/retrieval/`, is derived and rebuildable, and results show state and revision (see the [retrieval contract](payload/RETRIEVAL.md)). `preview` and `adopt --apply` remain compatibility aliases for installation; update existing installations with `update`. `--ascii` provides a text header. `--source` accepts a local **package directory**, not an archive, URL or command. It verifies all manifest files. Integrity hashes detect changed bytes; choosing a trusted source remains the operator's responsibility.
 
 `status` reports an update only when the selected, verified local candidate is newer than the receipt. Public latest remains unknown: no public channel was configured or queried. A package version is distinct from ADD workspace contract 0.2, profile revision, identity revision and client recognition. Details include those distinctions and pending integrations.
 
@@ -29,7 +32,7 @@ For runtime diagnostics, `--adapter codex|dot-local|dot-cloud|generic` selects a
 
 Identity is in `payload/identity/manifest.json`; adapter contracts in `payload/adapters/`. Generic packaging excludes personal profiles, vaults, credentials and chat approvals. The [native agent library](payload/agents/README.md), DRAFT r1 with authorized implementation, is bundled by default: Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus and Tolkien. Briefs and procedures are generic and self-contained; no personal Marizverso profile is needed. The optional [procedural adapter](PROCEDURAL.md) adds static inspection, output contracts and prepared DRAFT pilots. It has no engine runner. Each setup/program/recipe invocation requires specific confirmation; no NoctAssetForge software, runtime, templates, viewer or vendor instructions are embedded. Earlier distributions remain preserved.
 
-New installations receive all eight role procedures and an explicit AGENTS.md bridge to the catalog. Existing installations receive them only through an approved `update --source <reviewed-0.7.0-package> --apply`; older snapshots, local instructions, canon, knowledge and conversation state are preserved. `agents` and `status` inspect the installed version, not the selected candidate: an old 0.4.0 install reports `not-bundled` even while a 0.7.0 update is available. An unhealthy snapshot reports `conflict` rather than a healthy role library. `doctor` includes the same role availability. All diagnostics are read-only.
+New installations receive all eight role procedures and an explicit AGENTS.md bridge to the catalog. Existing installations receive them only through an approved `update --source <reviewed-1.0.0-package> --apply`; older snapshots, local instructions, canon, knowledge and conversation state are preserved. `agents` and `status` inspect the installed version, not the selected candidate: an old 0.4.0 install reports `not-bundled` even while a 1.0.0 update is available. An unhealthy snapshot reports `conflict` rather than a healthy role library. `doctor` includes the same role availability. All diagnostics are read-only.
 
 To use a role, ask Atena for its domain or name the specialist. The assistant reads that role's procedure on demand and can execute it sequentially; installation does not launch eight independent processes. Independent delegation requires actual client support and authorization. Client recognition stays `unverified` until observed in that environment. The package is portable to supported Node environments, but tests in local fixtures do not prove adoption on another PC, OS, account or cloud client. Transfer the reviewed package rather than a maintainer workspace; there is no automatic memory synchronization.
 
