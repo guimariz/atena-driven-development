@@ -1,6 +1,9 @@
 (function(){
 const fs=require('fs'),p=require('path'),os=require('os'),assert=require('assert'),cp=require('child_process'),crypto=require('crypto');
-const root=p.resolve(__dirname,'..'),cli=p.join(root,'tools/validate-marizverso.cjs'),dir=fs.mkdtempSync(p.join(os.tmpdir(),'add-report-')),checks=[];
+const root=p.resolve(__dirname,'..');
+// The Marizverso profile is the maintainer's private, untracked overlay; a clean clone has nothing to validate.
+if(!fs.existsSync(p.join(root,'templates/automation/marizverso'))){console.log(JSON.stringify({status:'skipped',reason:'private Marizverso profile not present (templates/automation/marizverso)'},null,2));return;}
+const cli=p.join(root,'tools/validate-marizverso.cjs'),dir=fs.mkdtempSync(p.join(os.tmpdir(),'add-report-')),checks=[];
 const invoke=(args,cwd=root)=>cp.spawnSync(process.execPath,[cli,...args],{cwd,encoding:'utf8'});
 const check=(name,fn)=>{fn();checks.push(name)};
 check('existing no-option JSON behavior',()=>{const r=invoke([]);assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).checks.length,19);assert.equal(r.stderr,'')});
