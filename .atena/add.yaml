@@ -43,3 +43,27 @@ skills:
 graph:
   mode: "derived"
   output: "generated/graph.production.json"
+retrieval:
+  # Derived index (RETRIEVAL.md). Root methodology docs included for this maintainer repository.
+  include:
+    - ".atena/vault"
+    - ".atena/specs"
+    - ".atena/evidence"
+    - "ADD.md"
+    - "AGENT-COORDINATION.md"
+    - "AGENTS.md"
+    - "AUTONOMY.md"
+    - "CONTRACT.md"
+    - "GAME-SPECIALISTS.md"
+    - "GAMES.md"
+    - "INSTALL.md"
+    - "INTERACTION.md"
+    - "KNOWLEDGE.md"
+    - "NATIVE-AGENTS.md"
+    - "POLICIES.md"
+    - "PORTABLE.md"
+    - "README.md"
+    - "RELEASING.md"
+    - "RETRIEVAL.md"
+    - "UPDATING.md"
+    - "WORKFLOW.md"

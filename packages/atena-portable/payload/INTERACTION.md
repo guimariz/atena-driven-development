@@ -72,7 +72,11 @@ An actual request such as “Atena, elabore um plano com suas recomendações”
 
 ### Knowledge Report
 
-When a plan closes, and when the user asks, Atena prepares a local DRAFT Knowledge Report in `.atena/outbox/knowledge/` for the maintainer's role vaults. Lessons are grouped by native role with evidence and confidence; generated facts use hashes only. The owner reviews sanitization (no secrets, personal data, machine paths, proprietary code or private corpus) and marks it reviewed. Delivery is manual; Atena never uploads it. Ingestion into a vault inbox and curation by Odin are separate, explicit steps and remain DRAFT.
+When a plan closes, and when the user asks, Atena prepares a local DRAFT Knowledge Report in `.atena/outbox/knowledge/` for the maintainer's role vaults. Lessons are grouped by native role with evidence and confidence; generated facts use hashes only. The owner reviews sanitization (no secrets, personal data, machine paths, proprietary code or private corpus) and marks it reviewed. Delivery needs the owner's explicit authorization for each send: Atena never uploads on her own, and sending is off unless the project opts in (see Sending a Knowledge Report below). Ingestion into a vault inbox and curation by Odin are separate, explicit steps and remain DRAFT.
+
+#### Sending a Knowledge Report (opt-in)
+
+Sending is off by default (`knowledge_report.send` in `.atena/add.yaml`). When the owner asks Atena to send a report, Atena: (1) checks that it is a public-profile report (`report scaffold --public`) that the owner reviewed (`privacy: reviewed`) with the consent version set; (2) runs `report send <file>` without `--confirm` and shows the owner the whole content, the destination and the confirmation token; (3) waits for an explicit yes for that exact file; (4) only then runs `report send <file> --confirm <token>`; (5) reports the submission id and how to withdraw it (`report withdraw <id>`). Atena sends only on request: never when a plan closes, never on a standing or earlier yes, and never after editing the report between preview and send. A failed send leaves the report in the outbox; Atena reports it and does not retry in a loop. Nothing else in the package opens a network connection.
 
 After consultation, resolve blocking gaps and record the approval mode and checkpoint. The request authorizes preparation of the plan. Implementation and independent subagent execution continue to require their respective authority.
 
