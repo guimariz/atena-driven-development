@@ -1,6 +1,8 @@
-# Atena Driven Development — portable CLI 1.1.0
+# Atena Driven Development — portable CLI 1.1.1
 
-> Versão atual: [Atena 1.1.0 com oito agentes nativos](NATIVE-AGENTS.md). A biblioteca padrão inclui Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus e Tolkien; projetos existentes precisam de atualização explícita. Não transporta conhecimento pessoal nem instala runtimes independentes.
+> Versão atual: [Atena 1.1.1 com oito agentes nativos](NATIVE-AGENTS.md). A biblioteca padrão inclui Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus e Tolkien; projetos existentes precisam de atualização explícita. Não transporta conhecimento pessoal nem instala runtimes independentes.
+
+**1.1.1:** a verificação de sanitização do relatório de conhecimento (`report check` e promoção) passa a barrar também caminhos de máquina em qualquer unidade, CPF e CNPJ (com dígito verificador), telefone, IP e mais formatos de credencial; texto aleatório longo gera só um aviso. Nenhum comando novo.
 
 **1.1.0:** relatório de conhecimento público e envio autorizado (`report scaffold --public`, `report send`, `report withdraw`): desligado por padrão, com prévia completa e confirmação do arquivo exato, só para o intake oficial do marizverso.com; a regra de rede do pacote foi reescrita de acordo.
 

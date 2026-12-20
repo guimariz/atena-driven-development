@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "files": {
     "ACTIVATION.md": "8a0b61ce225f369312f0ab5741a3dec51c6b26b2c8d70d378a2a6e8dc69b7221",
     "adapters/catalog.json": "9a6861b1a139058545e03c6ae61dee1bd819a5439c852dad72c265035be8c8cb",
@@ -14,10 +14,10 @@
     "agents/health/drauzio.md": "57ed3f5d7df2c25f66c6bc3467c9c43dd42fada8efd82ca877d1d3ed60490472",
     "agents/health/README.md": "fbaa6e1cd99cad3f32d9e7ee1fc624388dd8c11d1f5b072ea8b93cd16ff2f085",
     "agents/indiano.md": "1ae3d11968c3c8bf6064fd11ef4bf03ec6d81f3e1fd82fa59aacf562de52abd5",
-    "agents/miyazaki.md": "2e261d85c40e2daef73a66edc5c333e28b5ecb40100efa65c163034796f280d3",
+    "agents/miyazaki.md": "6816ae7f86913f104d3892f25869b29295130519c38f6949547edea13ca46b99",
     "agents/odin.md": "4c4894cba0be2d3c9a98923d4c377bd330e2705034e419d8fe7045aaefdc6b88",
     "agents/prometeus.md": "37bd77dfdb9ad5d5827eec863178e76f4d4a5b7f641f5288a2d808430a52b734",
-    "agents/README.md": "ecf69aef446d0af30039878035276074aee24b0e94faafbebad133b25b51a289",
+    "agents/README.md": "0e81ce803c7a0cfb6bda3f907f99fb555a9f9552e8d5899ff6ebcab1ee2917dd",
     "agents/stanley.md": "8dc66c37d3dc28dfcb8800f8860fd240d42f360cc9d1f4f43ee1bf0f175ee0ea",
     "agents/tolkien.md": "197ace4f6f2fb691c0510c7b62ad6e53e9cf0f5dda4ffb2e793ff2b966173fb1",
     "agents/zeus.md": "29e2aabf588a462cd8bfd9f458d03432763d7bfd64c4314279050949948d97a1",
@@ -30,7 +30,7 @@
     "GAMES.md": "5134b46baf68c483467a845391b3bfaea141f7ec73dd6e1a62037c5911f5bf4d",
     "identity/manifest.json": "c6dc25939897609f4dad4685fe85faaa8da2e533f00b2934d150d67b58a73005",
     "INTERACTION.md": "e0a61d5b32ef6ead86a6690b8fbafe2a2e3a9d0ed8cb14be4f4f0cdcd2b803de",
-    "NATIVE-AGENTS.md": "dc111580561adfc7c09ad31f52b712920579c01997e589248907ebc38d8d7c92",
+    "NATIVE-AGENTS.md": "821a7a861c8d49d6540e9ffb32716ed46c2f31dcdb2c87b7a10e6b0a8515d1f9",
     "phrases.json": "848faf11c14c8c9bd1094622d3b0aad848fa99d55428d844c19be8a61b818197",
     "POLICIES.md": "fd97eb7ffafe93c9f9477672846ac09f4ee2ca25892edbff8ab7625496a7b3d6",
     "procedural/pilots.json": "ab758a52135c5fac39429e7408b919323e441f42c88dc8d2c5f5231b844a841a",

@@ -11,7 +11,7 @@ Leia o [contrato](CONTRACT.md), identifique a necessidade e abra somente as inst
 | Plano, revisão ADD, integração de entregas | [Atena](atena.md) |
 | Aplicações, código, contratos e documentação | [Indiano](indiano.md) |
 | Pesquisa ou curadoria de fontes | [Odin](odin.md) |
-| Design e implementação de jogos | [Miyazaki](miyazaki.md) |
+| Design e implementação de jogos (consulta vaults de engine em `.atena/vault/research/`) | [Miyazaki](miyazaki.md) |
 | Arte de jogos e assets | [Prometeus](prometeus.md) |
 | HQ, storyboard e composição de páginas | [Stanley](stanley.md) |
 | Campanhas e sessões de RPG | [Zeus](zeus.md) |

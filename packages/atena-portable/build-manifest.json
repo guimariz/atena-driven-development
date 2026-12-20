@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "kind": "local-candidate",
   "sourceFiles": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "path": "payload/NATIVE-AGENTS.md",
-      "sha256": "dc111580561adfc7c09ad31f52b712920579c01997e589248907ebc38d8d7c92"
+      "sha256": "821a7a861c8d49d6540e9ffb32716ed46c2f31dcdb2c87b7a10e6b0a8515d1f9"
     },
     {
       "path": "payload/RETRIEVAL.md",
@@ -232,11 +232,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "7ec562f7750eec45af9c6b14b90032e5bd9d69ab425670b0d0f1ea075337f345"
+      "sha256": "e4ecef2355d6eaba3fe03c786e336ab8e60a7fc0d170a4874163737fdf8aa341"
     },
     {
       "path": "README.md",
-      "sha256": "592c38c6f4e52e38c7972adadfaf8e955ce7ce199732ea76a49d47292bb860dd"
+      "sha256": "476bb6f8617b1b7ae0078343c43d587f301080a3f171063dd551dd8a850105e7"
     },
     {
       "path": "CLEANUP.md",
@@ -244,7 +244,7 @@
     },
     {
       "path": "PROCEDURAL.md",
-      "sha256": "ee73d3b50286af2e1acd1ee2429f4052d8d7b00a80e1863c5f53a48b95ca9b8f"
+      "sha256": "dafa8c7ca1c4b685a19c0091442aa08a1ad70f4a8c65fb0861d403bee4eb37ab"
     },
     {
       "path": "bin/atena-add.cjs",
@@ -268,7 +268,7 @@
     },
     {
       "path": "lib/report.cjs",
-      "sha256": "b2d81411507678800db0721d8ee78316d13139b6f120d7e8aee0c76b2bf405d2"
+      "sha256": "62a2ccc64553a565adec263b966ddd270ed76e2565d113370482a85d9a89259c"
     },
     {
       "path": "lib/retrieval.cjs",
@@ -304,7 +304,7 @@
     },
     {
       "path": "payload/agents/README.md",
-      "sha256": "ecf69aef446d0af30039878035276074aee24b0e94faafbebad133b25b51a289"
+      "sha256": "0e81ce803c7a0cfb6bda3f907f99fb555a9f9552e8d5899ff6ebcab1ee2917dd"
     },
     {
       "path": "payload/agents/animation.md",
@@ -336,7 +336,7 @@
     },
     {
       "path": "payload/agents/miyazaki.md",
-      "sha256": "2e261d85c40e2daef73a66edc5c333e28b5ecb40100efa65c163034796f280d3"
+      "sha256": "6816ae7f86913f104d3892f25869b29295130519c38f6949547edea13ca46b99"
     },
     {
       "path": "payload/agents/odin.md",
@@ -380,7 +380,7 @@
     },
     {
       "path": "payload/manifest.json",
-      "sha256": "deec71db03df62a114d3d633aa25e588fa6bab267e60dd1e97bdba4e0fbf00af"
+      "sha256": "9aafd86d545b16095714238f06ff56129495d494916c121bdf483c6cf85c9025"
     }
   ],
   "excludes": [
