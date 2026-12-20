@@ -1,0 +1,25 @@
+'use strict';
+// SPEC-037: sanitization patterns of the Knowledge Report. Runs on the source validator, no network.
+const assert=require('node:assert/strict'),p=require('node:path');
+const report=require(p.join(__dirname,'..','packages/atena-portable/lib/report.cjs'));
+const checks=[];const t=(n,f)=>{f();checks.push(n);};
+const hit=(s)=>report.PATTERNS.filter(([,re])=>re.test(s)).map(([n])=>n);
+const must=(name,list)=>t('blocks '+name,()=>{for(const s of list)assert(hit(s).includes(name),name+' should flag: '+s.slice(0,30)+' (got '+hit(s)+')');});
+const pass=(name,list)=>t('allows '+name,()=>{for(const s of list)assert(!hit(s).includes(name),name+' should not flag: '+s);});
+const hex64='a'.repeat(32)+'0123456789abcdef0123456789abcdef'.slice(0,32);
+must('machine-path',['veja D:\\dev\\projeto\\x','em E:/work/app','\\\\servidor\\pasta\\arq']);
+pass('machine-path',['.atena/evidence/S1/r.md','https-free text: a/b','lesson: usar caminho relativo','plan: PLAN-037']);
+must('cpf',['CPF 529.982.247-25','cpf 52998224725']);
+pass('cpf',['CPF 529.982.247-24','11111111111','12345678900','id '+hex64,'tempo 1234567890123']);
+must('cnpj',['CNPJ 11.222.333/0001-81','11222333000181']);
+pass('cnpj',['CNPJ 11.222.333/0001-82','00000000000000','sha256:'+hex64]);
+must('phone',['+55 11 98765-4321','(11) 98765-4321','11 98765-4321','+1 415-555-0132']);
+pass('phone',['2026-12-20','2026-12-20T10:30','versao 1.1.0','SPEC-034 e PLAN-037','12 34','30 licoes e 65536 bytes']);
+must('ip-address',['host 192.168.0.10','dns 8.8.8.8','2001:0db8:85a3:0000:0000:8a2e:0370:7334']);
+pass('ip-address',['versao 1.1.0','127.0.0.1','0.0.0.0','256.1.1.1','1.2.3']);
+must('credential-format',['eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dBjftJeZ4CVPmB92K27uhbUJU1p1r','AIza'+'B'.repeat(35),'sk_'+'live_'+'a1B2c3D4e5F6g7H8i9','npm_'+'a1B2'.repeat(9),'github_'+'pat_'+'A1b2C3d4E5f6G7h8I9j0K1l2','Authorization: Bearer '+'a1B2c3D4'.repeat(3)]);
+pass('credential-format',['o token foi revisado','Bearer','sk-curto']);
+t('own report fields never trip any pattern',()=>{const own=['submission_id: "123e4567-e89b-42d3-a456-426614174000"','installation_payload_hash: "'+hex64+'"','add_version: "1.1.0"','generated: "2026-12-20"','plan: "PLAN-037"','- .atena/evidence/S1/r.md sha256:'+hex64,'project: "anon-1a2b3c4d"'];for(const s of own)assert.deepEqual(hit(s),[],s);});
+t('check reports category only, never the matched text',()=>{const base='---\nkind: knowledge-report\nschema: 1\nstate: DRAFT\nproject: "x"\nadd_version: "1.1.0"\nplan: "P"\ngenerated: "2026-12-20"\nprivacy: reviewed\n---\n# KR\n';const r=report.checkText(base+'CPF 529.982.247-25\n');assert(r.findings.includes('sanitization: cpf'));assert(!JSON.stringify(r.findings).includes('529'));});
+t('high-entropy is a warning, never a finding',()=>{const base='---\nkind: knowledge-report\nschema: 1\nstate: DRAFT\nproject: "x"\nadd_version: "1.1.0"\nplan: "P"\ngenerated: "2026-12-20"\nprivacy: reviewed\n---\n# KR\n';const r=report.checkText(base+'chave Zk3Qp9Xv7Lm2Wd8Rt5Yh1Bn4Cj6Fg0Sa\n');assert(r.warnings.some(w=>/high-entropy/.test(w)),String(r.warnings));assert(!r.findings.some(f=>/entropy/.test(f)));const n=report.checkText(base+'caminho .atena/evidence/plan-036-pesquisa-github/result.md e sha256:'+hex64+'\n');assert(!n.warnings.some(w=>/high-entropy/.test(w)));});
+console.log(JSON.stringify({status:'pass',checks},null,2));

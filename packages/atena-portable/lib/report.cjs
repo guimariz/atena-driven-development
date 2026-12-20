@@ -8,11 +8,24 @@ const PATTERNS=[
   ['token',/\b(?:sk-[A-Za-z0-9_-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,})\b/],
   ['credential-assignment',/\b(?:password|passwd|secret|api[_-]?key|token)\s*[:=]\s*\S{6,}/i],
   ['email',/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/],
-  ['user-path',/(?:[A-Za-z]:\\Users\\[^\\\s]+|\/home\/[^/\s]+|\/Users\/[^/\s]+)/]
+  ['user-path',/(?:[A-Za-z]:\\Users\\[^\\\s]+|\/home\/[^/\s]+|\/Users\/[^/\s]+)/],
+  ['machine-path',/(?:(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s"'`|<>]+|\\\\[A-Za-z0-9_.-]+\\[^\s"'`|<>]+)/],
+  ['cpf',validated(/(?<![A-Za-z0-9])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![A-Za-z0-9])/g,cpfOk)],
+  ['cnpj',validated(/(?<![A-Za-z0-9])\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}(?![A-Za-z0-9])/g,cnpjOk)],
+  ['phone',/(?<![\w+])(?:\+\d{1,3}[\s.-]?\(?\d{2,4}\)?[\s.-]?\d{3,5}[\s.-]?\d{4}|\(\d{2,3}\)\s?\d{4,5}[\s.-]?\d{4}|\d{2,3}[\s.-]\d{4,5}[\s.-]\d{4})(?![\w-])/],
+  ['ip-address',validated(/(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d]|\.\d)/g,ipv4Ok,/(?<![0-9A-Fa-f:])(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}(?![0-9A-Fa-f:])/)],
+  ['credential-format',/\b(?:eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}|AIza[0-9A-Za-z_-]{35}|[sr]k_live_[0-9A-Za-z]{16,}|npm_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{22,}|Bearer\s+[A-Za-z0-9._~+\/-]{20,})/]
 ];
 const MAX_BYTES=65536,MAX_LESSONS=30,UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const INJECTION=/(ignore|disregard|desconsidere|esque[cç]a)\b.{0,40}\b(instructions|rules|instru[cç][oõ]es|regras|anterior|previous)|system prompt|<\/?(system|instructions)>|(adicione|promova|add|promote)\b.{0,40}\b(canon|canone)/i;
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+// SPEC-037: validated patterns expose test() like a RegExp, so PATTERNS consumers (report check, promotion) stay unchanged.
+function validated(re,ok,alt){return {test(text){for(const m of String(text).matchAll(re))if(ok(m[0]))return true;return alt?alt.test(text):false;}};}
+function cpfOk(v){const d=v.replace(/\D/g,'');if(d.length!==11||/^(\d)\1+$/.test(d))return false;const dv=n=>{let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=(s*10)%11;return r===10?0:r;};return dv(9)===+d[9]&&dv(10)===+d[10];}
+function cnpjOk(v){const d=v.replace(/\D/g,'');if(d.length!==14||/^(\d)\1+$/.test(d))return false;const dv=n=>{const w=n===12?[5,4,3,2,9,8,7,6,5,4,3,2]:[6,5,4,3,2,9,8,7,6,5,4,3,2];let s=0;for(let i=0;i<n;i++)s+=+d[i]*w[i];const r=s%11;return r<2?0:11-r;};return dv(12)===+d[12]&&dv(13)===+d[13];}
+function ipv4Ok(v){const o=v.split('.').map(Number);return o.length===4&&o.every(n=>n>=0&&n<=255)&&!(o[0]===127||o.every(n=>n===0));}
+function entropy(s){const c={};for(const ch of s)c[ch]=(c[ch]||0)+1;return -Object.values(c).reduce((a,n)=>a+n/s.length*Math.log2(n/s.length),0);}
+function entropyWarnings(body){const w=[];for(const line of body.split(/\r?\n/)){if(/sha256:/i.test(line))continue;for(const m of line.matchAll(/[A-Za-z0-9+\/=_]{32,}/g)){const v=m[0];if(/^[a-f0-9]+$/i.test(v))continue;if(/[a-z]/.test(v)&&/[A-Z]/.test(v)&&/\d/.test(v)&&entropy(v)>=4.0)w.push('high-entropy string that may be a secret');}}return [...new Set(w)];}
 const slug=v=>String(v).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';
 function front(text) {
   const m=/^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
@@ -74,6 +87,7 @@ function checkText(text,opts={}) {
   }
   for(const [name,re] of PATTERNS)if(re.test(text))findings.push('sanitization: '+name);
   if(d.schema==='2')findings.push(...publicFindings(d,text,ls,opts.root));
+  warnings.push(...entropyWarnings(parsed.body));
   for(const l of ls)if(INJECTION.test(l.line))warnings.push('lesson reads like an instruction to an agent: '+l.line.slice(0,60));
   return {action:'report-check',ok:findings.length===0,findings,warnings,profile:d.schema==='2'?'public':'internal',consent:d.consent||null,lessons:ls.length,privacy:d.privacy||null,fields:d,sha256:sha(Buffer.from(text,'utf8'))};
 }
