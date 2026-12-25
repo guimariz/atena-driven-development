@@ -1,6 +1,6 @@
-# Saúde · procedimentos opcionais · DRAFT r4
+# Saúde · procedimentos por chamada nominal · DRAFT r5
 
-Ative no workspace inserindo no AGENTS.md local uma instrução explícita: “Ativar Dra. Bandeira e Dr. Drauzio e seguir o catálogo de saúde do snapshot instalado.” Na instrução, vincule este arquivo usando seu caminho no snapshot versionado. Para desativar, remova a instrução local. A simples presença deste catálogo no pacote não ativa os papéis.
+Desde a distribuição 1.2.0, a instalação ativa estes papéis por chamada nominal: o bloco gerenciado do AGENTS.md aponta para este catálogo, e eles só atuam quando o usuário chama Dra. Bandeira ou Dr. Drauzio. Para desativar, escreva no AGENTS.md do projeto, fora do bloco gerenciado: “Não usar a extensão de saúde da Atena.” Essa regra local prevalece. Em instalações anteriores, a ativação continua dependendo de instrução local.
 
 | Chamada | Ícone | Procedimento |
 | --- | --- | --- |

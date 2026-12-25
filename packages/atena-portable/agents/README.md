@@ -23,4 +23,4 @@ Após instalação/atualização aprovada, o AGENTS.md do projeto aponta para es
 
 ## Extensão opcional de saúde
 
-Consulte o [catálogo de saúde](health/README.md) para ativar Dra. Bandeira e Dr. Drauzio no workspace. A extensão depende de ativação explícita nas instruções locais.
+Consulte o [catálogo de saúde](health/README.md) antes de atender um chamado a Dra. Bandeira ou Dr. Drauzio. Desde a distribuição 1.2.0, o bloco gerenciado do AGENTS.md ativa a extensão somente por chamada nominal. Uma instrução local do projeto pode desativá-la e prevalece.

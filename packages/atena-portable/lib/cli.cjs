@@ -57,10 +57,28 @@ function project(value) {
   if(fs.existsSync(path.join(root,'atena')))throw Error('Legacy atena/ requires separate migration');
   return root;
 }
+// Claude Code reads CLAUDE.md, not AGENTS.md: a constant import block connects them. User text outside it is never touched.
+const CLAUDE_BLOCK=START+'\n@AGENTS.md\n'+END;
+function claude(root) {
+  const file=path.join(root,'CLAUDE.md');
+  let st=null;try{st=fs.lstatSync(file);}catch(e){if(e.code!=='ENOENT')throw e;}
+  // A link usually already resolves to AGENTS.md; never write through it.
+  if(st?.isSymbolicLink())return {state:'link-not-managed',before:null,after:null};
+  if(st&&!st.isFile())return {state:'conflict',before:null,after:null,issue:'CLAUDE.md is not a regular file'};
+  const before=read(file),text=before?before.toString('utf8'):'';
+  if(before&&!Buffer.from(text).equals(before))return {state:'conflict',before,after:null,issue:'CLAUDE.md is not UTF-8'};
+  let managed;try{managed=block(text);}catch(e){return {state:'conflict',before,after:null,issue:'CLAUDE.md: '+e.message};}
+  if(managed)return managed.replace(/\r\n/g,'\n')===CLAUDE_BLOCK?{state:'managed',before,after:null}:{state:'conflict',before,after:null,issue:'CLAUDE.md: modified managed block requires manual review'};
+  // An import inside a code fence or code span is not evaluated by the client.
+  const live=text.replace(/^(```|~~~)[\s\S]*?^\1/gm,'').replace(/`[^`\n]*`/g,'');
+  if(/(^|\s)@(\.\/)?AGENTS\.md(?=\s|$)/.test(live))return {state:'local-import',before,after:null};
+  return {state:'missing',before,after:Buffer.from(text+(text&&!text.endsWith('\n')?'\n':'')+CLAUDE_BLOCK+'\n')};
+}
 function bridge(v) {
   // Preserve the exact historical block for repair/upgrade ownership of older receipts.
   const roles=compare(v,'0.5.0')>=0?' This adoption includes the eight native Atena roles: read .atena/methodology/'+v+'/agents/README.md and consult the relevant role procedure on demand. Roles run sequentially in the current assistant; no independent runtime or tools are installed.':' This explicitly adopts the local methodology, not agents or tools.';
-  return START+'\nRead .atena/methodology/'+v+'/templates/AGENTS.md and .atena/methodology/'+v+'/ACTIVATION.md before ADD work. Preserve project-specific instructions and stricter gates; report conflicts.'+roles+'\n'+END;
+  const health=compare(v,'1.2.0')>=0?' The health extension is active on named call only: when the user calls Dra. Bandeira or Dr. Drauzio, read .atena/methodology/'+v+'/agents/health/README.md first.':'';
+  return START+'\nRead .atena/methodology/'+v+'/templates/AGENTS.md and .atena/methodology/'+v+'/ACTIVATION.md before ADD work. Preserve project-specific instructions and stricter gates; report conflicts.'+roles+health+'\n'+END;
 }
 function block(text) {
   const starts=text.split(START).length-1,ends=text.split(END).length-1;
@@ -127,6 +145,8 @@ function plan(root,candidate,mode) {
   if(current.managed)text=text.replace(current.managed,nextBlock);
   else text+=(text&&!text.endsWith('\n')?'\n':'')+nextBlock+'\n';
   add('AGENTS.md',Buffer.from(text));
+  const link=claude(root);if(link.issue)throw Error('Conflict: '+link.issue);
+  if(link.after)add('CLAUDE.md',link.after);
   for(const d of ['.atena/state','.atena/state/conversations','.atena/specs','.atena/evidence','.atena/generated','.atena/vault/canon','.atena/vault/drafts','.atena/vault/research','.atena/install-backups']) {
     noLinks(path.join(root,d));if(fs.existsSync(path.join(root,d))&&!fs.statSync(path.join(root,d)).isDirectory())throw Error('Directory conflict: '+d);
   }
@@ -185,11 +205,11 @@ function recover(root,applyChanges=false) {
   const seen=new Set(),restore=[];
   for(const w of j.writes) {
     safeRel(w.path);if(seen.has(w.path))throw Error('Duplicate journal path');seen.add(w.path);
-    if(!['AGENTS.md','.atena/installation.json','.atena/add.yaml','.atena/state/plan.yaml'].includes(w.path)&&!w.path.startsWith('.atena/methodology/'+j.version+'/'))throw Error('Unowned recovery path');
+    if(!['AGENTS.md','CLAUDE.md','.atena/installation.json','.atena/add.yaml','.atena/state/plan.yaml'].includes(w.path)&&!w.path.startsWith('.atena/methodology/'+j.version+'/'))throw Error('Unowned recovery path');
     noLinks(path.join(root,w.path));const now=read(path.join(root,w.path)),before=w.before===null?null:Buffer.from(w.before,'base64'),after=Buffer.from(w.after,'base64');
     if(!same(now,before)&&!same(now,after))throw Error('Recovery conflict: '+w.path);
     // Keep snapshots and newly created workspace data. Restore only instruction/receipt bytes.
-    if(['AGENTS.md','.atena/installation.json'].includes(w.path)&&!same(now,before))restore.push({path:w.path,before:now,after:before});
+    if(['AGENTS.md','CLAUDE.md','.atena/installation.json'].includes(w.path)&&!same(now,before))restore.push({path:w.path,before:now,after:before});
   }
   if(!applyChanges)return {action:'recovery-preview',writes:restore.map(w=>w.path),preserved:'Snapshots and bootstrap data; review/repair partial snapshots separately'};
   const release=lock(root);
@@ -218,7 +238,7 @@ function status(root,candidate,options={}) {
   const current=inspect(root),operation=state(root),installed=current.receipt?.version??null;
   const available=installed?compare(candidate.meta.version,installed)>0:null;
   const nativeAgents=require('./agents.cjs').describe(root,current,safeRel,noLinks);
-  const result={action:'status',installedVersion:installed,integrity:current.issues.length||nativeAgents.availability==='conflict'?'conflict':installed?'verified':'not-installed',updateAvailable:available,candidateVersion:candidate.meta.version,latestVersion:'unknown',operation,nativeAgents};
+  const result={action:'status',installedVersion:installed,integrity:current.issues.length||nativeAgents.availability==='conflict'?'conflict':installed?'verified':'not-installed',updateAvailable:available,candidateVersion:candidate.meta.version,latestVersion:'unknown',claudeBridge:claude(root).state,operation,nativeAgents};
   if(options.details)Object.assign(result,{project:root,source:{kind:'local-package',manifestHash:candidate.manifestHash},receipt:current.receipt,issues:current.issues,runtime:runtime(root,candidate,options.adapter,options.observation),profiles:'Eight standard native roles are bundled from 0.5.0; personal profiles/knowledge are separate and not included',procedural:'Optional static inspection/output contracts and prepared pilots; no engine runner or verified engine installation; every setup/execution needs specific confirmation',identity:json(path.join(__dirname,'../payload/identity/manifest.json'))});
   return result;
 }
@@ -256,7 +276,13 @@ function main(args) {
   if(command==='status')return status(root,candidate,options);
   if(command==='doctor')return doctor(root,candidate,options);
   const mode=command==='preview'||command==='adopt'?'install':command,a=plan(root,candidate,mode);
-  return options.apply?apply(a):{action:a.writes.length?'preview':'unchanged',mode,version:candidate.meta.version,writes:a.writes.map(w=>w.path),source:{kind:'local-package',manifestHash:candidate.manifestHash},clientRecognition:'unverified'};
+  if(options.apply) {
+    const done=apply(a);
+    // The search index is derived and rebuildable: its failure is reported and never undoes a verified adoption.
+    if(['installed','updated'].includes(done.action))try{const x=require('./retrieval.cjs').index(root,true);done.index={action:x.action,output:x.output,sources:x.sources};}catch(e){done.index={action:'failed',error:e.message,retry:'atena-add index --apply'};}
+    return done;
+  }
+  return {action:a.writes.length?'preview':'unchanged',mode,version:candidate.meta.version,writes:a.writes.map(w=>w.path),source:{kind:'local-package',manifestHash:candidate.manifestHash},clientRecognition:'unverified'};
 }
 function format(result,args=[]) {
   if(result.action==='search'&&!args.includes('--json'))return require('./retrieval.cjs').formatText(result,args.includes('--ascii'));

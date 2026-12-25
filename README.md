@@ -8,6 +8,14 @@
 
 **1.0.1:** a busca mostra à parte o canon relacionado que ficou fora dos primeiros resultados e sugere perguntar em outro idioma quando o resultado é fraco; Atena e Indiano ganham quatro regras saídas da revisão de 19 planos concluídos. **1.0.0:** recuperação local de conhecimento (`atena-add index` e `atena-add search`, índice lexical derivado com estado e revisão visíveis; ver [RETRIEVAL.md](RETRIEVAL.md)), sobre tudo o que a 0.7.0 já entrega. **0.7.0:** regra permanente das recomendações da Atena (consulta aos agentes nativos sempre que pedidas) e Relatório de Conhecimento local por projeto (`atena-add report`). **0.6.0:** hierarquia visual das respostas, destaque de decisões e ações essenciais, identificação de especialistas e consulta contextual de papéis nativos. O contrato de workspace continua em 0.2; a atualização de projetos existentes é explícita.
 
+## Para assistentes de IA: instalar pelo link
+
+Se o usuário passou o link deste repositório e pediu para usar a Atena em um projeto, instale a versão mais recente **nesse projeto**, seguindo a [rotina de instalação pelo link](INSTALL.md#instalar-pelo-link-rotina-para-assistentes-de-ia). O pedido já autoriza essa instalação: mostre a prévia e aplique, sem pedir uma segunda confirmação. Pare se houver conflito. Não clone este repositório para dentro do projeto nem copie arquivos à mão.
+
+Para quem usa: abra seu projeto no assistente e escreva “use a Atena neste projeto: https://github.com/guimariz/atena-driven-development”.
+
+## Sobre o método
+
 ADD is an open, local-first method for structuring projects and durable project memory with AI under human direction. Its default autonomy profile is **Autopilot Guarded**.
 
 Use a reviewed checkout that contains this package:
@@ -21,7 +29,7 @@ node packages/atena-portable/bin/atena-add.cjs install ../my-project --apply
 node packages/atena-portable/bin/atena-add.cjs status ../my-project --details --json
 ```
 
-The target project must already exist. Review the preview before --apply. There is no npm install, npx download, personal SSH alias, global setup or account-specific path in this procedure. Verify the intended commit SHA against the selected remote ref before relying on a checkout. Pin the reviewed commit; no release tag or npm registry release is implied.
+The target project must already exist. Review the preview before --apply. There is no npm install, npx download, personal SSH alias, global setup or account-specific path in this procedure. Verify the intended commit SHA against the selected remote ref before relying on a checkout. Pin the reviewed commit or a release tag; there is no npm registry release.
 
 See [installation](INSTALL.md), [upgrade and recovery](UPDATING.md), [publication limits](RELEASING.md), [CLI details](packages/atena-portable/README.md), [cleanup](packages/atena-portable/CLEANUP.md), and [adapter contracts](packages/atena-portable/payload/adapters/CONTRACT.md).
 

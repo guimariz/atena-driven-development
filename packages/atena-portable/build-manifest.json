@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.0",
   "kind": "local-candidate",
   "sourceFiles": [
     {
@@ -232,7 +232,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "e4ecef2355d6eaba3fe03c786e336ab8e60a7fc0d170a4874163737fdf8aa341"
+      "sha256": "dca5d8c529992749d6dd55e1f1601aea226310925486e0aa5155d09656f65ac9"
     },
     {
       "path": "README.md",
@@ -256,7 +256,7 @@
     },
     {
       "path": "lib/cli.cjs",
-      "sha256": "29bd57d7df338be12be29358af5d5ad7ffd905f5b567efe598d378d8549fc7c8"
+      "sha256": "70f2b8614c967eb540153196858073ad1efc8a7cbe9e5f0cb9199d40eb34d0d4"
     },
     {
       "path": "lib/lifecycle.cjs",
@@ -304,7 +304,7 @@
     },
     {
       "path": "payload/agents/README.md",
-      "sha256": "0e81ce803c7a0cfb6bda3f907f99fb555a9f9552e8d5899ff6ebcab1ee2917dd"
+      "sha256": "1443acd075efdaf798daf3e4f116c7e045146f7ced28b7fbbff8155ea6d37981"
     },
     {
       "path": "payload/agents/animation.md",
@@ -320,7 +320,7 @@
     },
     {
       "path": "payload/agents/health/README.md",
-      "sha256": "fbaa6e1cd99cad3f32d9e7ee1fc624388dd8c11d1f5b072ea8b93cd16ff2f085"
+      "sha256": "321b77193c4be7003efafe8dad72f00333622575502f0a18fe4d857576fe6c3e"
     },
     {
       "path": "payload/agents/health/bandeira.md",
@@ -368,7 +368,7 @@
     },
     {
       "path": "payload/ACTIVATION.md",
-      "sha256": "8a0b61ce225f369312f0ab5741a3dec51c6b26b2c8d70d378a2a6e8dc69b7221"
+      "sha256": "87e782723b32f9d487b2931fc13987ce1a2cbcc36e40bc2786a97fb92f0c9aa7"
     },
     {
       "path": "payload/phrases.json",
@@ -380,7 +380,7 @@
     },
     {
       "path": "payload/manifest.json",
-      "sha256": "9aafd86d545b16095714238f06ff56129495d494916c121bdf483c6cf85c9025"
+      "sha256": "1ea5f1aa2a29db12acd6253a1882d06ba9c2a1a6668c864435e02693254d46b8"
     }
   ],
   "excludes": [
