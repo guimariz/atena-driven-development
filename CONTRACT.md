@@ -12,9 +12,12 @@
   specs/
   evidence/
   generated/
+  scratch/        # optional, disposable, one folder per plan
   state/
     plan.yaml
 ```
+
+`.atena/scratch/<PLAN-ID>/` holds only work not yet accepted. It is never a source of truth, stays out of Git, and is permanently deleted when that plan closes. Canon, specs, evidence and accepted deliverables never live there, and project files must not depend on it. Recovery copies made by a plan go in `.atena/recovery/<PLAN-ID>/` and leave after the result is verified.
 
 `.atena/automation/` is optional until a skill or agent is approved.
 

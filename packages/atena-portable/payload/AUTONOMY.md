@@ -73,7 +73,7 @@ The user must explicitly approve these even during Guided ADD autopilot or Direc
 
 - changing canonical intent, business rules, material architecture, security intent, or established lore;
 - sending sensitive vault or project content to a remote model;
-- deleting, overwriting, resetting, or migrating material data;
+- deleting, overwriting, resetting, or migrating material data, except the closing plan's own `.atena/scratch/<PLAN-ID>/` when its approved plan stated that deletion;
 - adding authentication, changing authorization, or weakening security controls;
 - publishing, pushing, deploying, releasing, or sharing outside the local workspace.
 

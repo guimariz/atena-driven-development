@@ -31,6 +31,7 @@ Sem acesso à API ou ao download, use `git clone --depth 1 --branch <tag>` em um
 | Oito agentes nativos | ativos, consultados conforme a necessidade |
 | Dra. Bandeira e Dr. Drauzio | ativos só quando chamados pelo nome |
 | Skills e briefs de jogos | incluídos, usados quando o projeto pede |
+| Limpeza no fechamento do plano (`cleanup open` e `close`) | ativa; exclui de vez só o `scratch` do próprio plano |
 | Busca local (`index` e `search`) | índice criado na instalação |
 | Relatório de conhecimento | ativo e local |
 | Envio do relatório pela rede | **desligado**; exige `knowledge_report.send: true` e confirmação a cada envio |

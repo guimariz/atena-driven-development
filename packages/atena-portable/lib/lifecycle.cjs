@@ -1,5 +1,5 @@
 'use strict';
-// Explicit, bounded artifact review. No age-based selection or permanent deletion.
+// Explicit, bounded artifact review. No age-based selection. Permanent deletion exists only in scratch.cjs, for the closing plan's own disposable area.
 const fs=require('node:fs'),p=require('node:path'),crypto=require('node:crypto');
 const guard=require('./cli.cjs'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const json=file=>JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
@@ -125,7 +125,8 @@ function canon(root,m,apply=false,expected) {
   }finally{release();}
 }
 function main(args) {
-  const [command,...rest]=args;if(!['inventory','preview','quarantine','restore','canon-check','canon-copy'].includes(command))throw Error('Expected cleanup inventory|preview|quarantine|restore|canon-check|canon-copy');
+  const [command,...rest]=args;if(['open','close','pending'].includes(command))return require('./scratch.cjs').main(command,rest);
+  if(!['inventory','preview','quarantine','restore','canon-check','canon-copy'].includes(command))throw Error('Expected cleanup inventory|preview|quarantine|restore|canon-check|canon-copy|open|close|pending');
   let dir='.';const o={};if(rest[0]&&!rest[0].startsWith('--'))dir=rest.shift();
   for(let i=0;i<rest.length;i++){const k=rest[i];if(['--json','--ascii'].includes(k))continue;if(k==='--apply'){if(o.apply)throw Error('Duplicate apply');o.apply=true;}else if(['--manifest','--run','--preview-hash'].includes(k)&&rest[i+1]&&!rest[i+1].startsWith('--')&&!o[k])o[k]=rest[++i];else throw Error('Unknown or duplicate cleanup option');}
   const root=guard.project(dir);

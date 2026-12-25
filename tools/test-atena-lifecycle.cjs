@@ -1,7 +1,8 @@
 'use strict';
 const fs=require('node:fs'),p=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=p.resolve(__dirname,'..'),{build}=require('./build-atena-portable.cjs'),base=p.join(root,'tmp');fs.mkdirSync(base,{recursive:true});
-const temp=fs.mkdtempSync(p.join(base,'atena-lifecycle-')),pkg=p.join(temp,'package');build(pkg);
+const temp=fs.mkdtempSync(p.join(base,'atena-lifecycle-'));process.on('exit',()=>{if(!process.env.ATENA_KEEP_TMP)try{fs.rmSync(temp,{recursive:true,force:true});}catch{}});
+const pkg=p.join(temp,'package');build(pkg);
 const cli=require(p.join(pkg,'lib/cli.cjs')),life=require(p.join(pkg,'lib/lifecycle.cjs')),checks=[];
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 function test(name,fn){fn();checks.push(name);}

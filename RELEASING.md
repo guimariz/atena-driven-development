@@ -11,7 +11,7 @@ Em uma branch, a partir da `main`:
 3. Levar para `packages/atena-portable/` o `payload/` e o `build-manifest.json` gerados, e conferir que todos os arquivos do build são idênticos às fontes, byte a byte.
 4. Empacotar: `npm.cmd pack ./release-staging/add-<versão>-r1/package --offline --ignore-scripts --pack-destination ./release-staging/add-<versão>-r1`.
 5. Testar o arquivo empacotado: `node tools/test-atena-native-package.cjs <tgz> <relatório-novo.json>`. No Windows, com o `tar` do System32 antes do `tar` do Git no PATH.
-6. Rodar as demais suítes `tools/test-*.cjs`. `test-distribution.cjs` exige `--work` em uma pasta nova.
+6. Rodar as demais suítes `tools/test-*.cjs`. `test-distribution.cjs` exige `--work` em uma pasta nova. `test-atena-portable.cjs --part i/n` divide a suíte para rodar em paralelo. As suítes apagam as próprias pastas em `tmp/`; use `ATENA_KEEP_TMP=1` para mantê-las.
 7. Testar o upgrade da versão anterior para a nova em um projeto descartável.
 8. Escrever `RELEASE-NOTES.md`, tirar caminhos locais do relatório e gerar `SHA256SUMS.txt` por último.
 

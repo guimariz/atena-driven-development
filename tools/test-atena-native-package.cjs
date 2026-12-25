@@ -5,7 +5,7 @@ const root=p.resolve(__dirname,'..'),archive=p.resolve(process.argv[2]||''),repo
 if(!process.argv[2])throw Error('Usage: node tools/test-atena-native-package.cjs <own-reviewed.tgz> [new-report.json]');
 const expected=['atena','indiano','odin','miyazaki','prometeus','stanley','zeus','tolkien'];
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
-fs.mkdirSync(p.join(root,'tmp'),{recursive:true});const temp=fs.mkdtempSync(p.join(root,'tmp/atena-native-pack-'));
+fs.mkdirSync(p.join(root,'tmp'),{recursive:true});const temp=fs.mkdtempSync(p.join(root,'tmp/atena-native-pack-'));process.on('exit',()=>{if(!process.env.ATENA_KEEP_TMP)try{fs.rmSync(temp,{recursive:true,force:true});}catch{}});
 const tar=process.platform==='win32'?'tar.exe':'tar';
 const entries=cp.execFileSync(tar,['-tzf',archive],{encoding:'utf8'}).trim().split(/\r?\n/);
 assert(entries.every(f=>f.startsWith('package/')&&!f.split('/').includes('..')&&!f.includes('\\')),'Unsafe packed path');

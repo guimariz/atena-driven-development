@@ -3,7 +3,8 @@
 const fs=require('node:fs'),p=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process');
 const root=p.resolve(__dirname,'..'),{build}=require('./build-atena-portable.cjs');
 fs.mkdirSync(p.join(root,'tmp'),{recursive:true});
-const tmp=fs.mkdtempSync(p.join(root,'tmp','retrieval-')),built=p.join(tmp,'package'),checks=[];build(built);
+const tmp=fs.mkdtempSync(p.join(root,'tmp','retrieval-'));process.on('exit',()=>{if(!process.env.ATENA_KEEP_TMP)try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}});
+const built=p.join(tmp,'package'),checks=[];build(built);
 const r=require(p.join(built,'lib/retrieval.cjs')),cli=p.join(built,'bin/atena-add.cjs');
 const run=a=>cp.spawnSync(process.execPath,[cli,...a],{encoding:'utf8'});
 const json=a=>{const x=run([...a,'--json']);assert.equal(x.status,0,x.stderr);return JSON.parse(x.stdout);};

@@ -4,7 +4,8 @@
 const fs=require('node:fs'),p=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict'),cp=require('node:child_process');
 const root=p.resolve(__dirname,'..'),{build}=require('./build-atena-portable.cjs');
 fs.mkdirSync(p.join(root,'tmp'),{recursive:true});
-const tmp=fs.mkdtempSync(p.join(root,'tmp','ks-')),built=p.join(tmp,'package'),checks=[];build(built);
+const tmp=fs.mkdtempSync(p.join(root,'tmp','ks-'));process.on('exit',()=>{if(!process.env.ATENA_KEEP_TMP)try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}});
+const built=p.join(tmp,'package'),checks=[];build(built);
 const send=require(p.join(built,'lib/send.cjs')),report=require(p.join(built,'lib/report.cjs'));
 const cli=p.join(built,'bin/atena-add.cjs'),run=a=>cp.spawnSync(process.execPath,[cli,...a],{encoding:'utf8'});
 const t=async(n,f)=>{await f();checks.push(n);};

@@ -38,6 +38,12 @@ It must not silently change canonical intent: vision, product rules, requirement
 
 Every plan independently selects its approval mode. A project may require that selection through `autonomy.approval_selection: required-per-plan`, but it must not silently inherit a prior plan's mode. The persisted active-plan checkpoint is operational state; the user approval that satisfies it remains recorded in the plan and evidence.
 
+## Disposable work
+
+Prototypes, errors and unaccepted candidates stay in `.atena/scratch/<PLAN-ID>/` and are permanently deleted when the plan closes. Acceptance moves a file out; silence is not acceptance. Before closing, show the person the visual candidates still undecided. A file the project still references is kept and reported until it is moved or the reference is removed. Never delete another plan's scratch, and never treat age, name or folder as proof that a file elsewhere is disposable.
+
+The receipt in `.atena/evidence/cleanup/` keeps path, hash and size, not the content.
+
 ## Truthful post-hoc records
 
 Post-hoc reconciliation must derive from observable implementation and evidence. It must not imply that a plan, decision, review, or approval happened before implementation when it did not.

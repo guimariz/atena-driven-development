@@ -4,7 +4,8 @@ const fs=require('node:fs'),p=require('node:path'),crypto=require('node:crypto')
 const root=p.resolve(__dirname,'..');
 const {ingest,withdraw,readLedger}=require('./ingest-knowledge-report.cjs'),promo=require('./knowledge-promotion.cjs');
 fs.mkdirSync(p.join(root,'tmp'),{recursive:true});
-const tmp=fs.mkdtempSync(p.join(root,'tmp','ki-')),checks=[];
+const tmp=fs.mkdtempSync(p.join(root,'tmp','ki-'));process.on('exit',()=>{if(!process.env.ATENA_KEEP_TMP)try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}});
+const checks=[];
 const t=(n,f)=>{f();checks.push(n);};
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const vault=name=>{const b=p.join(tmp,name);fs.mkdirSync(b,{recursive:true});return b};

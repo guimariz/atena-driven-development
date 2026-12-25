@@ -12,19 +12,19 @@
     },
     {
       "path": "payload/WORKFLOW.md",
-      "sha256": "7a50c1514b03c9d4a82770aff35964ac76a255179d683745b3bf39ab5ab8a2e1"
+      "sha256": "f6d901051feeca38058c1be8d85a954315bea2964e0f3a5dc166c3bd35f8aa19"
     },
     {
       "path": "payload/AUTONOMY.md",
-      "sha256": "bdc68d2b688892168febcb29e73732c60d5b259b27a306af55e6b640cea698b1"
+      "sha256": "d85039ec53371d59112abc0740c9aa871f0f759c37d868bbfc9b90823f959559"
     },
     {
       "path": "payload/POLICIES.md",
-      "sha256": "fd97eb7ffafe93c9f9477672846ac09f4ee2ca25892edbff8ab7625496a7b3d6"
+      "sha256": "664c86ced5263267089d11e56b27837dd7ba0f3d425a755b983f29198a044f90"
     },
     {
       "path": "payload/CONTRACT.md",
-      "sha256": "49f64dedfeb03ce56f7ec6b38dbec1c06694706818d2a3794fe72137df73eca9"
+      "sha256": "1e5946cf50e933c7ce713835bc0127d0673fc562355e6618c5f2fbf276560a06"
     },
     {
       "path": "payload/NATIVE-AGENTS.md",
@@ -48,7 +48,7 @@
     },
     {
       "path": "payload/templates/AGENTS.md",
-      "sha256": "7f107e2397870fbc70afb53403fdc0b80895af86c49ead64c3f3635e6a120b1b"
+      "sha256": "f2fde1e32c68a82d9e961784b103176f39dedb55ff5f56b236cef6434d8b0bab"
     },
     {
       "path": "payload/templates/spec/acceptance.md",
@@ -236,11 +236,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "476bb6f8617b1b7ae0078343c43d587f301080a3f171063dd551dd8a850105e7"
+      "sha256": "a328dd2beb071850f8d067e00c91c641fc7c50ef4bea2332bfbd07f627cc3222"
     },
     {
       "path": "CLEANUP.md",
-      "sha256": "57256cb26e213f6f38ec7de9584cd1dc4c14ce39d907ba3142aa441abc06c39a"
+      "sha256": "1c044c66adbc01a1437b14b229a70a398ec4e1e63608e3eed1f4e8a2fb549c38"
     },
     {
       "path": "PROCEDURAL.md",
@@ -256,11 +256,11 @@
     },
     {
       "path": "lib/cli.cjs",
-      "sha256": "70f2b8614c967eb540153196858073ad1efc8a7cbe9e5f0cb9199d40eb34d0d4"
+      "sha256": "b9d964d74b4522c7bce14eea2cfa6724ff87993c56663d85340f0df362b7d400"
     },
     {
       "path": "lib/lifecycle.cjs",
-      "sha256": "a05c6f76ff77ec5e3f549a5eee33f5ddda8d48db1c4ae5f3fcf3b27a362d6daa"
+      "sha256": "1eea97badfb887f5a17aca2dcc96124bbfe2eab3ac4a769013d06b1fd3bc2a47"
     },
     {
       "path": "lib/procedural.cjs",
@@ -273,6 +273,10 @@
     {
       "path": "lib/retrieval.cjs",
       "sha256": "0c42bfd3ca55483f6671c26294bf45f72fad8429271407dd12a51e11508fb12f"
+    },
+    {
+      "path": "lib/scratch.cjs",
+      "sha256": "c0f5fb8505910c50a41e96d899caf90918e55fd7c11d8c3b191adfe1643aba1f"
     },
     {
       "path": "lib/send.cjs",
@@ -312,7 +316,7 @@
     },
     {
       "path": "payload/agents/atena.md",
-      "sha256": "445beecb50dc2a3fc3078d418f4f322210c6ce04a501761a1948a4ffd69c6b3c"
+      "sha256": "0d5a6aff7a9d877510f9780d51393d2dd45142f3d3451f2baaa04e12b0710830"
     },
     {
       "path": "payload/agents/catalog.json",
@@ -344,7 +348,7 @@
     },
     {
       "path": "payload/agents/prometeus.md",
-      "sha256": "37bd77dfdb9ad5d5827eec863178e76f4d4a5b7f641f5288a2d808430a52b734"
+      "sha256": "3d9f08a89111484eb5d6d224d820ee3366c0b0b2c09e5b4be106f47eb39f285f"
     },
     {
       "path": "payload/agents/stanley.md",
@@ -380,7 +384,7 @@
     },
     {
       "path": "payload/manifest.json",
-      "sha256": "1ea5f1aa2a29db12acd6253a1882d06ba9c2a1a6668c864435e02693254d46b8"
+      "sha256": "53822b2d96737caec80bee6cc7ddcbd48bc560e9dcce46ab6a2fdf2f2fa126fd"
     }
   ],
   "excludes": [

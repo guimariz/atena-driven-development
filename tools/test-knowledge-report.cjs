@@ -2,7 +2,8 @@
 const fs=require('node:fs'),p=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),cp=require('node:child_process');
 const root=p.resolve(__dirname,'..'),{build}=require('./build-atena-portable.cjs'),{ingest}=require('./ingest-knowledge-report.cjs');
 fs.mkdirSync(p.join(root,'tmp'),{recursive:true});
-const tmp=fs.mkdtempSync(p.join(root,'tmp','kr-')),built=p.join(tmp,'package'),checks=[];build(built);
+const tmp=fs.mkdtempSync(p.join(root,'tmp','kr-'));process.on('exit',()=>{if(!process.env.ATENA_KEEP_TMP)try{fs.rmSync(tmp,{recursive:true,force:true});}catch{}});
+const built=p.join(tmp,'package'),checks=[];build(built);
 const report=require(p.join(built,'lib/report.cjs'));
 const t=(n,f)=>{f();checks.push(n);};
 const proj=p.join(tmp,'proj');fs.mkdirSync(p.join(proj,'.atena/evidence/S1'),{recursive:true});fs.mkdirSync(p.join(proj,'.atena/specs/SPEC-001-x'),{recursive:true});

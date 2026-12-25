@@ -1,7 +1,8 @@
 'use strict';
 const fs=require('node:fs'),p=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),zlib=require('node:zlib'),cp=require('node:child_process');
 const root=p.resolve(__dirname,'..'),{build}=require('./build-atena-portable.cjs'),tmp=p.join(root,'tmp');fs.mkdirSync(tmp,{recursive:true});
-const temp=fs.mkdtempSync(p.join(tmp,'atena-procedural-')),pkg=p.join(temp,'package');build(pkg);
+const temp=fs.mkdtempSync(p.join(tmp,'atena-procedural-'));process.on('exit',()=>{if(!process.env.ATENA_KEEP_TMP)try{fs.rmSync(temp,{recursive:true,force:true});}catch{}});
+const pkg=p.join(temp,'package');build(pkg);
 const cli=require(p.join(pkg,'lib/cli.cjs')),adapter=require(p.join(pkg,'lib/procedural.cjs')),tools=JSON.parse(fs.readFileSync(p.join(pkg,'payload/procedural/tools.json'))).tools,checks=[];
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 function test(name,fn){fn();checks.push(name);}

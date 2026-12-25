@@ -3,10 +3,14 @@ const fs=require('node:fs'),p=require('node:path'),os=require('node:os'),assert=
 const root=p.resolve(__dirname,'..'),{build}=require('./build-atena-portable.cjs');
 // Use the authorized workspace rather than the sandbox's redirected OS temp directory.
 const fixtureRoot=p.join(root,'tmp');fs.mkdirSync(fixtureRoot,{recursive:true});
-const temp=fs.mkdtempSync(p.join(fixtureRoot,'atena-portable-')),built=p.join(temp,'package');build(built);
+const temp=fs.mkdtempSync(p.join(fixtureRoot,'atena-portable-'));process.on('exit',()=>{if(!process.env.ATENA_KEEP_TMP)try{fs.rmSync(temp,{recursive:true,force:true});}catch{}});
+const built=p.join(temp,'package');build(built);
 const cli=require(p.join(built,'lib/cli.cjs')),candidate=cli.source(built),version=candidate.meta.version,methodology='.atena/methodology/'+version,checks=[],limits=[];
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
-function test(name,fn){fn();checks.push(name);}
+// --part i/n runs an independent share, so parts can run at the same time. Tests on the shared "fresh" project stay together in part 1.
+const partArg=process.argv.includes('--part')?process.argv[process.argv.indexOf('--part')+1]:'1/1',[part,parts]=partArg.split('/').map(Number);let independent=0;
+if(!(part>=1&&part<=parts))throw Error('Expected --part i/n');
+function test(name,fn){const own=/\bfresh\b/.test(fn.toString())?1:parts===1?1:2+(independent++%(parts-1));if(own!==part)return;fn();checks.push(name);}
 // Upgrade tests from old sealed packages use local, untracked fixtures; a clean clone skips them and says so.
 function fixtureTest(name,rel,fn){const file=[p.join(root,'release-staging/_archive',rel),p.join(root,'release-staging',rel)].find(f=>fs.existsSync(f));if(!file){limits.push('Skipped (local fixture release-staging/_archive/'+rel+' not present): '+name);return;}test(name,()=>fn(require(file)));}
 function project(name){const dir=p.join(temp,name);fs.mkdirSync(dir);return dir;}

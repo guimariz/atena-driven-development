@@ -28,6 +28,7 @@ A mention of the word `Atena` as content does not by itself activate Guided ADD.
 12. **Verify**: collect test results, observations, changed files, visual evidence where applicable, and unresolved items.
 13. **Record evidence**: preserve enough evidence to demonstrate acceptance without relying on model confidence alone.
 14. **Reconcile**: update permitted operational facts, propose material canonical changes, regenerate derived artifacts, and clear the active plan only after its terminal result is recorded.
+15. **Clean up**: move accepted work out of `.atena/scratch/<PLAN-ID>/`, record lessons from failed attempts in the Knowledge Report, and delete the rest with `atena-add cleanup close`. Delete the plan's recovery copies with `--verified <evidence file>` once the result is verified. Until then the plan is "cleanup pending".
 
 ## Optional game creation path
 
@@ -84,7 +85,7 @@ A planned spec is also not ready until its approval mode is explicit. `per-batch
 | Initial canon / material intent change | Establishing or changing vision, business rules, architecture, security intent, or established lore | diff, evidence, relations, contradictions, impact |
 | Plan approval checkpoint | Guided ADD bounded local execution | selected mode; relevant plan, batch, or step scope; acceptance, affected systems, tests, limits, recovery |
 | Sensitive context | Sending sensitive or restricted project material to a remote model | exact context, recipient/provider, purpose, sensitivity |
-| Destructive action | Delete, overwrite, reset, material migration, irreversible operation | targets, consequence, backup/recovery |
+| Destructive action | Delete, overwrite, reset, material migration, irreversible operation. Closing a plan's own `.atena/scratch/<PLAN-ID>/` is covered by that plan's approval when the plan stated it | targets, consequence, backup/recovery |
 | Security-sensitive action | Authentication/authorization changes or weakening controls | behavior change, threat/impact summary, recovery |
 | Publication | Git push, deploy, release, or other external sharing | destination, scope, secrets/privacy scan |
 
