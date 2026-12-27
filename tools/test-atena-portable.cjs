@@ -22,27 +22,33 @@ const fresh=project('clean with spaces');
 test('visual priority labels and accessible fallback',()=>{const guidance=fs.readFileSync(p.join(built,'payload/COMMUNICATION.md'),'utf8');for(const label of ['BLOQUEIO','PENDÊNCIA','DECISÃO NECESSÁRIA','VERIFICADO','RECOMENDAÇÃO','[PROXIMO PASSO]'])assert(guidance.includes(label),label);assert(guidance.includes('never the only signal'));});
 test('preview/read diagnostics never write; latest unknown; source integrity',()=>{const before=tree(fresh);assert.equal(run('install',fresh).action,'preview');assert.equal(run('status',fresh).latestVersion,'unknown');assert.equal(run('doctor',fresh).checks.payload,'verified');assert.deepEqual(tree(fresh),before);});
 test('install and repeated commands preserve exact bytes',()=>{assert.equal(run('install',fresh,'--apply').action,'installed');for(const d of ['.atena/vault/canon','.atena/specs','.atena/state/conversations'])assert(fs.statSync(p.join(fresh,d)).isDirectory());const before=tree(fresh);for(const cmd of ['install','update','repair'])assert.equal(run(cmd,fresh,'--apply').action,'unchanged');assert.deepEqual(tree(fresh),before);assert.equal(run('status',fresh).integrity,'verified');});
-test('eight native roles are installed, discoverable and read-only; recognition remains unverified',()=>{
+test('nine native roles are installed, discoverable and read-only; recognition remains unverified',()=>{
   const before=tree(fresh),library=run('agents',fresh,'--json');
   assert.equal(library.availability,'installed');assert.equal(library.runtimeInstalled,false);assert.equal(library.clientRecognition,'unverified');
-  assert.deepEqual(library.agents.map(a=>a.id),['atena','indiano','odin','miyazaki','prometeus','stanley','zeus','tolkien']);
-  assert.deepEqual(library.agents.map(a=>a.icon),['🦉','🛠️','🔎','🎮','🎨','🖋️','🎲','📚']);
+  assert.deepEqual(library.agents.map(a=>a.id),['atena','indiano','odin','miyazaki','prometeus','stanley','zeus','tolkien','ogilvy']);
+  assert.deepEqual(library.agents.map(a=>a.icon),['🦉','🛠️','🔎','🎮','🎨','🖋️','🎲','📚','📣']);
   for(const a of library.agents)assert(fs.existsSync(p.join(fresh,a.instructions)));
   assert(fs.readFileSync(p.join(fresh,'AGENTS.md'),'utf8').includes(methodology+'/agents/README.md'));
-  assert.equal(run('status',fresh).nativeAgents.agents.length,8);assert.equal(run('doctor',fresh).nativeAgents.agents.length,8);
-  assert.match(cli.format(run('status',fresh)),/^◈ 🦉 ATENA .*native roles: 8/);
-  assert.match(cli.format(run('status',fresh),['--ascii']),/^\[ATENA\] .*native roles: 8/);
+  assert.equal(run('status',fresh).nativeAgents.agents.length,9);assert.equal(run('doctor',fresh).nativeAgents.agents.length,9);
+  assert.match(cli.format(run('status',fresh)),/^◈ 🦉 ATENA .*native roles: 9/);
+  assert.match(cli.format(run('status',fresh),['--ascii']),/^\[ATENA\] .*native roles: 9/);
   const guidance=fs.readFileSync(p.join(fresh,methodology,'templates/AGENTS.md'),'utf8');
   assert(guidance.includes('consult the relevant adopted native agent procedures while drafting'));
   assert(guidance.includes('Discuss models and reasoning effort when the user asks'));
   assert(!guidance.includes('recommend a model and reasoning effort at the start'));
   assert.deepEqual(tree(fresh),before);
 });
+fixtureTest('a 1.2.0 snapshot keeps its eight roles under the new CLI and gains Ogilvy on update','add-1.2.0-r1/package/lib/cli.cjs',old=>{
+  const dir=project('native legacy eight');old.main(['install',dir,'--apply']);
+  const legacy=run('agents',dir);assert.equal(legacy.availability,'installed');assert.equal(legacy.agents.length,8);assert.equal(run('doctor',dir).ok,true);
+  run('update',dir,'--apply');const next=run('agents',dir);assert.equal(next.availability,'installed');assert.equal(next.agents.at(-1).id,'ogilvy');
+  assert(fs.readFileSync(p.join(dir,'AGENTS.md'),'utf8').includes('nine native Atena roles'));
+});
 test('uninstalled and corrupt projects never claim native roles are ready',()=>{
   const empty=project('native empty');assert.equal(run('agents',empty).availability,'not-installed');assert.deepEqual(tree(empty),{});
   const dir=project('native corrupt');run('install',dir,'--apply');const f=p.join(dir,methodology,'agents/odin.md'),original=fs.readFileSync(f);fs.appendFileSync(f,'corrupt');
   const before=tree(dir);assert.equal(run('agents',dir).availability,'conflict');assert.equal(run('status',dir).nativeAgents.agents.length,0);assert.equal(run('doctor',dir).ok,false);assert.deepEqual(tree(dir),before);
-  fs.writeFileSync(f,original);fs.unlinkSync(f);assert.equal(run('agents',dir).availability,'conflict');run('repair',dir,'--apply');assert.equal(run('agents',dir).agents.length,8);
+  fs.writeFileSync(f,original);fs.unlinkSync(f);assert.equal(run('agents',dir).availability,'conflict');run('repair',dir,'--apply');assert.equal(run('agents',dir).agents.length,9);
 });
 fixtureTest('actual 0.4.0 update adds native roles while preserving snapshots and private state','add-0.4.0-r1/package/lib/cli.cjs',old=>{
   const dir=project('native upgrade04');old.main(['install',dir,'--apply']);
@@ -51,7 +57,7 @@ fixtureTest('actual 0.4.0 update adds native roles while preserving snapshots an
   assert.equal(run('status',dir).nativeAgents.availability,'not-bundled');assert.equal(run('agents',dir).agents.length,0);assert.equal(run('status',dir).updateAvailable,true);
   run('update',dir);assert.deepEqual(tree(dir),originals);assert.equal(run('update',dir,'--apply').action,'updated');assert.deepEqual(tree(snapshot),oldTree);
   for(const f of ['knowledge/private.md','.atena/vault/canon/rule.md','.atena/state/conversations/other/plan.yaml'])assert.equal(tree(dir)[f.replaceAll('/',p.sep)],originals[f.replaceAll('/',p.sep)]);
-  assert.equal(run('agents',dir).agents.length,8);const after=tree(dir);assert.equal(run('update',dir,'--apply').action,'unchanged');assert.deepEqual(tree(dir),after);
+  assert.equal(run('agents',dir).agents.length,9);const after=tree(dir);assert.equal(run('update',dir,'--apply').action,'unchanged');assert.deepEqual(tree(dir),after);
 });
 test('valid hashes do not hide missing roles, unsafe instructions or invalid native contracts',()=>{
   const cf=p.join(built,'payload/agents/catalog.json'),mf=p.join(built,'payload/manifest.json'),original=fs.readFileSync(cf),originalManifest=fs.readFileSync(mf);

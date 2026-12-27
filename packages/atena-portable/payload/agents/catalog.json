@@ -16,7 +16,8 @@
     {"id":"prometeus","name":"Prometeus","responsibility":"Arte e assets de jogos","icon":"🎨","instructions":"prometeus.md","revision":1},
     {"id":"stanley","name":"Stanley","responsibility":"HQs, storyboards e continuidade visual","icon":"🖋️","instructions":"stanley.md","revision":1},
     {"id":"zeus","name":"Zeus","responsibility":"Campanhas e sessões de RPG","icon":"🎲","instructions":"zeus.md","revision":1},
-    {"id":"tolkien","name":"Tolkien","responsibility":"Extração narrativa e revisão de continuidade","icon":"📚","instructions":"tolkien.md","revision":1}
+    {"id":"tolkien","name":"Tolkien","responsibility":"Extração narrativa e revisão de continuidade","icon":"📚","instructions":"tolkien.md","revision":1},
+    {"id":"ogilvy","name":"Ogilvy","responsibility":"Marketing digital, aquisição e mensuração","icon":"📣","instructions":"ogilvy.md","revision":1}
   ],
   "additionalProcedures": ["animation.md"]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "kind": "local-candidate",
   "sourceFiles": [
     {
@@ -24,11 +24,11 @@
     },
     {
       "path": "payload/CONTRACT.md",
-      "sha256": "1e5946cf50e933c7ce713835bc0127d0673fc562355e6618c5f2fbf276560a06"
+      "sha256": "cd54fd132fda4ae37b5044d38e78b6ac300b870dc761511cd9f45ce895405398"
     },
     {
       "path": "payload/NATIVE-AGENTS.md",
-      "sha256": "42f3504b4c95b107661745383cb9c21992916db5098dab90f85c3a997fdad87a"
+      "sha256": "3e89210736049bdf795bd58ca59e33a8653085468ec73d05416a07b14d120550"
     },
     {
       "path": "payload/RETRIEVAL.md",
@@ -48,7 +48,7 @@
     },
     {
       "path": "payload/templates/AGENTS.md",
-      "sha256": "f2fde1e32c68a82d9e961784b103176f39dedb55ff5f56b236cef6434d8b0bab"
+      "sha256": "ba905e46ff6fe0e9c48b6abbdf980d64d2c6c9b60f5833ab917ea67fa74a05a0"
     },
     {
       "path": "payload/templates/spec/acceptance.md",
@@ -232,11 +232,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "dca5d8c529992749d6dd55e1f1601aea226310925486e0aa5155d09656f65ac9"
+      "sha256": "8e2792de45f80aa795f1092d4f6729838531c690147f841b22d0fd1f09bc3d1f"
     },
     {
       "path": "README.md",
-      "sha256": "3161cca8573e2125072fb380b03df382e7fc7987759d9df189644f0bb69712a3"
+      "sha256": "0eea1fef36ea1cc4031795bad448ef31c02f1c3560e4d04e6782cc8340d2d766"
     },
     {
       "path": "CLEANUP.md",
@@ -244,7 +244,7 @@
     },
     {
       "path": "PROCEDURAL.md",
-      "sha256": "9596ee50541c7909e0f472f198477bf793493ed8ee7272d4d5b5597ac3395d0d"
+      "sha256": "3ff0eb30ca60993239f25aa67f2b33f09803d120636629fb4c0d6de51f197a5c"
     },
     {
       "path": "bin/atena-add.cjs",
@@ -252,11 +252,11 @@
     },
     {
       "path": "lib/agents.cjs",
-      "sha256": "1456f9247a07fbaf770f78bb7691d1ea38fc4b1be15352da665a492cc3620bee"
+      "sha256": "f1f7cb001cf5ff4b21fe777c5fa25f4ec9c0260672b07fcb72b25ba641e00976"
     },
     {
       "path": "lib/cli.cjs",
-      "sha256": "b9d964d74b4522c7bce14eea2cfa6724ff87993c56663d85340f0df362b7d400"
+      "sha256": "d55a51a4daabf3a0889b41f00014c60e4d105dd5817af2f2db935fd6438fb698"
     },
     {
       "path": "lib/lifecycle.cjs",
@@ -268,11 +268,11 @@
     },
     {
       "path": "lib/report.cjs",
-      "sha256": "62a2ccc64553a565adec263b966ddd270ed76e2565d113370482a85d9a89259c"
+      "sha256": "7c62add94db7f6bb720bc2473e504ed621df4eef13cc0b74ae27378738c8c8cb"
     },
     {
       "path": "lib/retrieval.cjs",
-      "sha256": "0c42bfd3ca55483f6671c26294bf45f72fad8429271407dd12a51e11508fb12f"
+      "sha256": "d348c0de18619f864243735185f75f364c4887011c3a92525c6158b652b49a2e"
     },
     {
       "path": "lib/scratch.cjs",
@@ -308,7 +308,7 @@
     },
     {
       "path": "payload/agents/README.md",
-      "sha256": "1443acd075efdaf798daf3e4f116c7e045146f7ced28b7fbbff8155ea6d37981"
+      "sha256": "658da21d8f21fde4c883ff21894b33e8e92cd8c06ce6ba83847ce035f5a855d2"
     },
     {
       "path": "payload/agents/animation.md",
@@ -320,7 +320,7 @@
     },
     {
       "path": "payload/agents/catalog.json",
-      "sha256": "9c04ce2923ead63c9148cae9dc688ac4027d847e91c43dde13cda58d813db277"
+      "sha256": "916ac351fbb1a60b8286d0d550dec73e1a316ad5c75e0c90cba49dc3c32c0d18"
     },
     {
       "path": "payload/agents/health/README.md",
@@ -347,6 +347,10 @@
       "sha256": "4c4894cba0be2d3c9a98923d4c377bd330e2705034e419d8fe7045aaefdc6b88"
     },
     {
+      "path": "payload/agents/ogilvy.md",
+      "sha256": "af441ec1951931fc26a0bdda08352a7ce14a06edcafa0520db371f7007a41d10"
+    },
+    {
       "path": "payload/agents/prometeus.md",
       "sha256": "3d9f08a89111484eb5d6d224d820ee3366c0b0b2c09e5b4be106f47eb39f285f"
     },
@@ -364,7 +368,7 @@
     },
     {
       "path": "payload/AGENT-COORDINATION.md",
-      "sha256": "afbb93c5458725c5d55a28294147da57f4b021ef16a6a194f9a40f674df0dbb4"
+      "sha256": "6e9a9a6470f4bf59c95bfd22d30c58a5db887dccc2fe1f95d926d63deea1eaa5"
     },
     {
       "path": "payload/COMMUNICATION.md",
@@ -372,7 +376,7 @@
     },
     {
       "path": "payload/ACTIVATION.md",
-      "sha256": "87e782723b32f9d487b2931fc13987ce1a2cbcc36e40bc2786a97fb92f0c9aa7"
+      "sha256": "6fd9cef1a625097e2e50df776691eff5afe23555e5b77f6f58cb7415266e6f27"
     },
     {
       "path": "payload/phrases.json",
@@ -384,7 +388,7 @@
     },
     {
       "path": "payload/manifest.json",
-      "sha256": "162ca5e206a39809a68a5b7676efc09188dfb896451c2d6a5346e4dbf32a6a13"
+      "sha256": "8110c4ce08022c4cd4896332ddd268618c7844fde0c3dfdfb65024d86992096c"
     }
   ],
   "excludes": [

@@ -28,7 +28,7 @@ Sem acesso à API ou ao download, use `git clone --depth 1 --branch <tag>` em um
 | Recurso | Estado |
 | --- | --- |
 | Método ADD, planos por conversa e gates de aprovação | ativo |
-| Oito agentes nativos | ativos, consultados conforme a necessidade |
+| Nove agentes nativos | ativos, consultados conforme a necessidade |
 | Dra. Bandeira e Dr. Drauzio | ativos só quando chamados pelo nome |
 | Skills e briefs de jogos | incluídos, usados quando o projeto pede |
 | Limpeza no fechamento do plano (`cleanup open` e `close`) | ativa; exclui de vez só o `scratch` do próprio plano |

@@ -1,7 +1,7 @@
 'use strict';
 // Knowledge Report (KR): local scaffold and validation only. No network, no upload, no vault write.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const ROLES=['atena','indiano','odin','miyazaki','prometeus','stanley','zeus','tolkien'];
+const ROLES=['atena','indiano','odin','miyazaki','prometeus','stanley','zeus','tolkien','ogilvy'];
 const REQUIRED=['kind','schema','state','project','add_version','plan','generated','privacy'];
 const PATTERNS=[
   ['private-key',/-----BEGIN [A-Z ]*PRIVATE KEY-----/],

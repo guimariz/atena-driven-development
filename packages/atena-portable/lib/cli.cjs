@@ -76,7 +76,7 @@ function claude(root) {
 }
 function bridge(v) {
   // Preserve the exact historical block for repair/upgrade ownership of older receipts.
-  const roles=compare(v,'0.5.0')>=0?' This adoption includes the eight native Atena roles: read .atena/methodology/'+v+'/agents/README.md and consult the relevant role procedure on demand. Roles run sequentially in the current assistant; no independent runtime or tools are installed.':' This explicitly adopts the local methodology, not agents or tools.';
+  const roles=compare(v,'0.5.0')>=0?' This adoption includes the '+(compare(v,'1.3.0')>=0?'nine':'eight')+' native Atena roles: read .atena/methodology/'+v+'/agents/README.md and consult the relevant role procedure on demand. Roles run sequentially in the current assistant; no independent runtime or tools are installed.':' This explicitly adopts the local methodology, not agents or tools.';
   const health=compare(v,'1.2.0')>=0?' The health extension is active on named call only: when the user calls Dra. Bandeira or Dr. Drauzio, read .atena/methodology/'+v+'/agents/health/README.md first.':'';
   return START+'\nRead .atena/methodology/'+v+'/templates/AGENTS.md and .atena/methodology/'+v+'/ACTIVATION.md before ADD work. Preserve project-specific instructions and stricter gates; report conflicts.'+roles+health+'\n'+END;
 }

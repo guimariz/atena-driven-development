@@ -96,7 +96,7 @@ For the active plan of this same chat, classify every new request before executi
 
 ## Native Atena agents
 
-This distribution includes all eight roles by default. Read [catalog and routing](../agents/README.md) and [contract](../agents/CONTRACT.md). Consult the required role procedure on demand; a role requested by name selects that procedure. Atena integrates; simple work does not require the entire team. Sequential consultation/execution is the same assistant, not independent review or automatic delegation. Preserve project rules and approval gates; no personal knowledge or approvals are shipped. A separately adopted personal profile can add context but cannot silently replace standard responsibilities.
+This distribution includes all nine roles by default. Read [catalog and routing](../agents/README.md) and [contract](../agents/CONTRACT.md). Consult the required role procedure on demand; a role requested by name selects that procedure. Atena integrates; simple work does not require the entire team. Sequential consultation/execution is the same assistant, not independent review or automatic delegation. Preserve project rules and approval gates; no personal knowledge or approvals are shipped. A separately adopted personal profile can add context but cannot silently replace standard responsibilities.
 
 ## Atualização explícita da Atena
 
