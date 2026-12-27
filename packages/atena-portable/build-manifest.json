@@ -28,7 +28,7 @@
     },
     {
       "path": "payload/NATIVE-AGENTS.md",
-      "sha256": "821a7a861c8d49d6540e9ffb32716ed46c2f31dcdb2c87b7a10e6b0a8515d1f9"
+      "sha256": "42f3504b4c95b107661745383cb9c21992916db5098dab90f85c3a997fdad87a"
     },
     {
       "path": "payload/RETRIEVAL.md",
@@ -236,7 +236,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "a328dd2beb071850f8d067e00c91c641fc7c50ef4bea2332bfbd07f627cc3222"
+      "sha256": "3161cca8573e2125072fb380b03df382e7fc7987759d9df189644f0bb69712a3"
     },
     {
       "path": "CLEANUP.md",
@@ -244,7 +244,7 @@
     },
     {
       "path": "PROCEDURAL.md",
-      "sha256": "dafa8c7ca1c4b685a19c0091442aa08a1ad70f4a8c65fb0861d403bee4eb37ab"
+      "sha256": "9596ee50541c7909e0f472f198477bf793493ed8ee7272d4d5b5597ac3395d0d"
     },
     {
       "path": "bin/atena-add.cjs",
@@ -384,7 +384,7 @@
     },
     {
       "path": "payload/manifest.json",
-      "sha256": "53822b2d96737caec80bee6cc7ddcbd48bc560e9dcce46ab6a2fdf2f2fa126fd"
+      "sha256": "162ca5e206a39809a68a5b7676efc09188dfb896451c2d6a5346e4dbf32a6a13"
     }
   ],
   "excludes": [

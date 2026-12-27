@@ -1,6 +1,8 @@
-# Atena Driven Development — portable CLI 1.1.1
+# Atena Driven Development — portable CLI 1.2.0
 
-> Versão atual: [Atena 1.1.1 com oito agentes nativos](NATIVE-AGENTS.md). A biblioteca padrão inclui Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus e Tolkien; projetos existentes precisam de atualização explícita. Não transporta conhecimento pessoal nem instala runtimes independentes.
+> Versão atual: [Atena 1.2.0 com oito agentes nativos](NATIVE-AGENTS.md). A biblioteca padrão inclui Atena, Indiano, Odin, Miyazaki, Prometeus, Stanley, Zeus e Tolkien; projetos existentes precisam de atualização explícita. Não transporta conhecimento pessoal nem instala runtimes independentes.
+
+**1.2.0:** instalação pelo link do GitHub ([rotina](INSTALL.md#instalar-pelo-link-rotina-para-assistentes-de-ia)), com ponte no `CLAUDE.md`, saúde ativa por chamada nominal e índice de busca criado na instalação; limpeza no fechamento do plano (`atena-add cleanup open|close|pending`), que exclui em definitivo o que ficou em `.atena/scratch/<PLAN-ID>/`.
 
 **1.1.1:** a verificação de sanitização do relatório de conhecimento (`report check` e promoção) passa a barrar também caminhos de máquina em qualquer unidade, CPF e CNPJ (com dígito verificador), telefone, IP e mais formatos de credencial; texto aleatório longo gera só um aviso. Nenhum comando novo.
 
